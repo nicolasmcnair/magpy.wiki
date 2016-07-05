@@ -166,4 +166,10 @@ myMagstim.poke(silent=False)
 
 The argument `silent` determines whether a command is sent to the Magstim when resetting the polling process. If `True`, a call to enable remote control is sent. If `False` (default) no command is sent. When using `quickFire()` it is recommended that `silent `is set to `False`. This is because triggering a pulse via the TTL+ pin does **not** constitute a command in terms of maintaining contact. If the polling was reset just prior to it sending one of its regular communications, it is possible that some variable delay might place the next poll beyond 1 s from the previous one.
 
-Note also, while poking creates a 500ms time window to access the serial port uncontested, you must allow a certain amount of time for any current commands (including the poke command itself, unless `silent` is `True`) to finish processing. Therefore, the poke needs to occur a certain minimum time prior to firing. Conservatively speaking, approximately ~50ms should be more than adequate; ~25ms if ‘silently’ poking.
+Note also, while poking creates a 500ms time window to access the serial port uncontested, you must allow a certain amount of time for any current commands (including the poke command itself, unless `silent` is `True`) to finish processing. Therefore, the poke needs to occur a certain minimum time prior to firing. Conservatively speaking, approximately ~50ms should be more than adequate; ~25ms if ‘silently’ poking:
+
+```
+myMagstim.poke()
+time.sleep(0.05)
+myMagstim.quickFire()
+```
