@@ -4,4 +4,4 @@ Serial communication with the Magstim involves sending a string of ASCII charact
 
 I'll first outline the basic serial cable that is normally used to communicate with the Magstim. This cable uses a DE-9F connector (Computer) to DB-26M connector (Magstim). Three lines are enabled: Computer-Pin 2 (RX) to Magstim-Pin 13 (TX); Computer-Pin 3 (TX) to Magstim-Pin 12 (RX); Computer-Pin 5 (GND) to Magstim-Pin 11 (GND).
 
-![Serial Port](https://github.com/nicolasmcnair/magpy/tree/master/images/serial.tif)
+The QuickFire serial cable incorporates these three lines, but in addition Computer-Pins 7 (RTS) and 8 (CTS) are co-opted to communicate with Magstim-Pin 5 (TTL+). A standard 1N4148 diode, as well as a 10K resistor connection to Magstim-Pin 1 (GND), are used to lower the voltage supplied to the Magstim on the serial port lines from the computer. Signalling for quick-firing is controlled through switching the state of the RTS pin from ‘off’ to ‘on’.
