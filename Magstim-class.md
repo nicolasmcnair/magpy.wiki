@@ -1,5 +1,26 @@
 The `magstim.Magstim` class is used to control 200<sup>2</sup> Magstim stimulators, and also acts as the parent class for the sub-classes that control BiStim<sup>2</sup> and Rapid<sup>2</sup> stimulators. This means that it can effect limited control over BiStim<sup>2</sup> and Rapid<sup>2</sup> units, however some functionality will not be able to be accessed and most return values (including confirmation of commands) will be invalid.
 
+<a name="import"></a>
+#### Importing
+
+To being using Magpy, you must first place it somewhere on the Python path. This will allow Magpy to be imported from any project using: 
+
+```
+import magpy
+```
+
+or
+
+```
+from magpy import magstim
+```
+
+Alternatively, you can place the individual files into the same directory as your script and call:
+
+```
+import magstim
+```
+
 <a name="init"></a>
 #### Initialising
 
@@ -94,12 +115,74 @@ If there was an error in executing the command, the first item will be a Boolean
 <a name="power"></a>
 #### Set Power
 
-To change the power intensity, call:
+To change the stimulation intensity, call:
 
 ```
 myMagstim.setPower(newPower, receipt=False, delay=False)
 ```
 
-The argument `enable` is a Boolean with a value of `True `to enable remote control and `False `to disable control. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) below), set the `receipt` argument to `True`. When `False `(default) the return value is `None`.
+The argument `newPower` is an int with a value of 0-100 relating to the maximum stimulator output. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) above), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
 
-If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay `to `True `(default is `False`).
+
+<a name="arm"></a>
+#### Arming and Disarming
+
+To arm the stimulator, call:
+
+```
+myMagstim.arm(receipt=False, delay=False)
+```
+
+To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) above), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
+
+Note that you must allow 1 s for the stimulator to arm. To enforce this delay, set the argument `delay `to `True `(default is `False`).
+
+To disarm the stimulator, call:
+
+```
+myMagstim.disarm(receipt=False)
+```
+
+The `receipt` argument is handled identically as when arming the stimulator (above).
+
+<a name="fire"></a>
+#### Firing the Stimulator
+
+MagPy provides two methods for triggering a TMS pulse in the stimulator. The first uses standard serial communication:
+
+```
+myMagstim.fire(receipt=False)
+```
+
+The stimulator must be currently armed in order for a pulse to occur. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) above), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
+
+The delay between sending the fire command and actually eliciting the TMS pulse will vary between systems. Based on testing, on a Rapid<sup>2</sup> system the delay will usually be between 4.5 and 5.5 ms while on a 200<sup>2</sup> or BiStim<sup>2</sup> system it will usually be between 6.5 and 8.5 ms.
+
+The second method requires the computer to be connected to the Magstim using the QuickFire serial cable. This allows fast triggering of TMS pulses by switching the state of the RTS control pin. Before running your experiment, it is a good idea to initialise QuickFire. To do this call:
+
+```
+myMagstim.resetQuickFire()
+```
+
+Then to trigger the pulse, call:
+
+```
+myMagstim.quickFire()
+```
+
+The delay between calling `quickFire()` and eliciting the TMS pulse should be less than 1 ms. Note that you must reset the RTS pin by calling `resetQuickFire()` before another pulse can be generated the same way.
+
+<a name="accuracy"></a>
+##### A Note on Ensuring Accurate Timing of TMS Pulses
+When MagPy creates the Magstim object, it also creates a process that is responsible for maintaining frequent contact with the Magstim (polling twice every second). This is necessary, otherwise the Magstim will disarm (if armed) and disable remote control. This contact involves sending a `remoteControl()` command to the Magstim. Because of this, it is possible for a time-sensitive command (i.e., to fire) to be sent to the Magstim while the serial port is currently processing one of these polling commands - resulting in a delay of up to 10-15 ms.
+
+In order to prevent this from happening, you need to create a time window of privileged access to the serial port. This is done by 'poking' the Magstim prior to sending the time-sensitive command. This resets the timer on the polling process to 500ms; ensuring for that amount of time the serial port will be free to process commands as soon as they are received. To do this, call: 
+
+```
+myMagstim.poke(silent=False)
+```
+
+The argument `silent` determines whether a command is sent to the Magstim when resetting the polling process. If `True`, a call to enable remote control is sent. If `False` (default) no command is sent. When using `quickFire()` it is recommended that `silent `is set to `False`. This is because triggering a pulse via the TTL+ pin does **not** constitute a command in terms of maintaining contact. If the polling was reset just prior to it sending one of its regular communications, it is possible that some variable delay might place the next poll beyond 1 s from the previous one.
+
+Note also, while poking creates a 500ms time window to access the serial port uncontested, you must allow a certain amount of time for any current commands (including the poke command itself, unless `silent` is `True`) to finish processing. Therefore, the poke needs to occur a certain minimum time prior to firing. Conservatively speaking, approximately ~50ms should be more than adequate; ~25ms if ‘silently’ poking.
