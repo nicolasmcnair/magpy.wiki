@@ -1,0 +1,7 @@
+Serial communication with the Magstim involves sending a string of ASCII characters, which must be interpreted by the Magstim. When attempting to fire a TMS pulse, this introduces a delay of around 4 - 10 ms between sending the command to fire and eliciting the TMS pulse. However, low-latency (near-instant) triggering of TMS pulses is possible when using TTL signals sent via parallel port. It is possible to co-opt one of the control pins of the serial port and connect it to the TTL+ pin on the Magstim.
+
+**Note that the voltages carried via serial port pins (~3-15V) are higher than those used when communicating via parallel port pins (typically ~3V). Therefore, it is possible to damage the Magstim unit if the modifications described here are not performed correctly. It is crucial that adequate testing of the QuickFire cable is conducted before use in order to ensure that the voltage passed to the TTL pin is safe. I assume no responsibility for any such damage to the Magstim unit resulting from the use of the QuickFire serial cable.**
+
+I'll first outline the basic serial cable that is normally used to communicate with the Magstim. This cable uses a DE-9F connector (Computer) to DB-26M connector (Magstim). Three lines are enabled: Computer-Pin 2 (RX) to Magstim-Pin 13 (TX); Computer-Pin 3 (TX) to Magstim-Pin 12 (RX); Computer-Pin 5 (GND) to Magstim-Pin 11 (GND).
+
+![Serial Port](https://github.com/nicolasmcnair/magpy/tree/master/images/serial.tif)
