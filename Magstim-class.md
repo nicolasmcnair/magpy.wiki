@@ -20,7 +20,7 @@ This establishes remote control over the Magstim, and starts the additional proc
 myMagstim.connect()
 ```
 
-<a name="state"></a>
+<a name="status"></a>
 #### Magstim Status
 
 To get the status of the magstim you can call:
