@@ -20,3 +20,7 @@
  * **[[BiStim Status and Parameters|BiStim class#param]]**
  * **[[Set Power|BiStim class#power]]**
  * **[[Changing the Inter-Pulse Interval|BiStim class#interval]]**
+* **[[Rapid class|Rapid class]]**
+ * **[[RapidStatus and Parameters|Rapid class#param]]**
+ * **[[Set Power|Rapid class#power]]**
+ * **[[Accessing Repetitive TMS|Rapid class#rtms]]**
