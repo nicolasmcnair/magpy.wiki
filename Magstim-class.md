@@ -1,26 +1,5 @@
 The `magstim.Magstim` class is used to control 200<sup>2</sup> Magstim stimulators, and also acts as the parent class for the sub-classes that control BiStim<sup>2</sup> and Rapid<sup>2</sup> stimulators. This means that it can effect limited control over BiStim<sup>2</sup> and Rapid<sup>2</sup> units, however some functionality will not be able to be accessed and most return values (including confirmation of commands) will be invalid.
 
-<a name="import"></a>
-#### Importing
-
-To being using Magpy, you must first place it somewhere on the Python path. This will allow Magpy to be imported from any project using: 
-
-```
-import magpy
-```
-
-or
-
-```
-from magpy import magstim
-```
-
-Alternatively, you can place the individual files into the same directory as your script and call:
-
-```
-import magstim
-```
-
 <a name="init"></a>
 #### Initialising
 
