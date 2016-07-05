@@ -16,3 +16,7 @@
  * **[[Arming and Disarming|Magstim class#arm]]**
  * **[[Firing the Stimulator|Magstim class#fire]]**
    * **[[A Note on Ensuring Accurate Timing of TMS Pulses|Magstim class#accuracy]]**
+* **[[BiStim class|BiStim class]]**
+ * **[[BiStim Status and Parameters|BiStim class#param]]**
+ * **[[Set Power|BiStim class#power]]**
+ * **[[Changing the Inter-Pulse Interval|BiStim class#interval]]**
