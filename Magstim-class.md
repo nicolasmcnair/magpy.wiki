@@ -9,3 +9,42 @@ To create a Magstim object you need to supply the address for the serial port. U
 myMagstim = magstim.Magstim('COM1')
 ```
 
+This also creates two additional Python processes; one for the purposes of directly controlling the serial port and another for maintaining constant contact with the Magstim. To begin sending commands to the Magstim, and start the additional Python processes, you must first call: `connect()`.
+
+<a name="connect"></a>
+#### Connecting
+
+This establishes remote control over the Magstim, and starts the additional processes for controlling the serial port and maintaining constant communication with the Magstim.
+
+```
+myMagstim.connect()
+```
+
+<a name="state"></a>
+#### Magstim Status
+
+To get the status of the magstim you can call:
+
+```
+myMagstim.getStatus()
+```
+
+This returns a tuple. If the Magstim reported the command was executed succesfully, the first entry in the tuple is a Boolean with a value of True while the second is a dict with the key `'instr'` containing the following keys:
+
+>'standby':       1 if the stimulator is in standy, 0 otherwise
+
+>'armed':         1 if the stimulator is armed, 0 if disarmed
+
+>'ready':         1 if the stimulator is ready, 0 otherwise
+
+>'coil_present':  1 if a coil is detected, 0 otherwise
+
+>'replace_coil':  1 if the coil needs to be replace (e.g., if it has over-heated), 0 otherwise
+
+>'error_present': 1 if an error has been detected, 0 otherwise
+
+>'error_type':    1 if error is fatal, 0 if error is non-fatal (only relevant if error_present is 1)
+
+>'remote_status': 1 if remote control has been established, 0 otherwise
+
+If there was an error in executing the command, the first item will be a Boolean with a value of False and the second item will be a string providing an error message.
