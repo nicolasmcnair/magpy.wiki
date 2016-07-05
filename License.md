@@ -1,1 +1,1 @@
-This project is licensed using the GNU General Public License v3. See the [[license|https://github.com/nicolasmcnair/magpy/blob/master/LICENSE]] file for details.
+This software is licensed using the GNU General Public License v3. See the [[license|https://github.com/nicolasmcnair/magpy/blob/master/LICENSE]] file for details.
