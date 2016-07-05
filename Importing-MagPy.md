@@ -16,4 +16,4 @@ Alternatively, you can place the individual files into the same directory as you
 import magstim
 ```
 
-Throughout this wiki, it is assumed you have used `from magpy import magstim` (or `import magstim`). If you use `import magpy`, you will need to prefix all calls with `magpy`.
+Throughout this wiki, it is assumed you have used `from magpy import magstim` (or `import magstim`). If you use `import magpy`, you will need to prefix all calls with `magpy.`.
