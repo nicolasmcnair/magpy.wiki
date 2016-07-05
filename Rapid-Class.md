@@ -86,23 +86,41 @@ If the Rapid reported the command was executed successfully, the first entry in 
 
 Note that the maximum frequency that can be specified is determined by the current power setting as follows:
 
-| Power | Frequency |
-| ----- |:---------:|
-| 1-30% |   100 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-|  31%  |    98 Hz  |
-
-
+| Power | Frequency | Power | Frequency |
+|:-----:|:---------:|:-----:|:---------:|
+| 1-30% |   100 Hz  |  66%  |    42 Hz  |
+|  31%  |    98 Hz  |  67%  |    42 Hz  |
+|  32%  |    95 Hz  |  68%  |    41 Hz  |
+|  33%  |    93 Hz  |  69%  |    41 Hz  |
+|  34%  |    90 Hz  |  70%  |    40 Hz  |
+|  35%  |    88 Hz  |  71%  |    40 Hz  |
+|  36%  |    85 Hz  |  72%  |    39 Hz  |
+|  37%  |    83 Hz  |  73%  |    39 Hz  |
+|  38%  |    80 Hz  |  74%  |    38 Hz  |
+|  39%  |    78 Hz  |  75%  |    38 Hz  |
+|  40%  |    75 Hz  |  76%  |    37 Hz  |
+|  41%  |    73 Hz  |  77%  |    37 Hz  |
+|  42%  |    70 Hz  |  78%  |    36 Hz  |
+|  43%  |    68 Hz  |  79%  |    36 Hz  |
+|  44%  |    65 Hz  |  80%  |    35 Hz  |
+|  45%  |    63 Hz  |  81%  |    35 Hz  |
+|  46%  |    60 Hz  |  82%  |    34 Hz  |
+|  47%  |    58 Hz  |  83%  |    34 Hz  |
+|  48%  |    55 Hz  |  84%  |    33 Hz  |
+|  49%  |    53 Hz  |  85%  |    33 Hz  |
+|  50%  |    50 Hz  |  86%  |    32 Hz  |
+|  51%  |    50 Hz  |  87%  |    32 Hz  |
+|  52%  |    49 Hz  |  88%  |    31 Hz  |
+|  53%  |    49 Hz  |  89%  |    31 Hz  |
+|  54%  |    48 Hz  |  90%  |    30 Hz  |
+|  55%  |    48 Hz  |  91%  |    30 Hz  |
+|  56%  |    47 Hz  |  92%  |    29 Hz  |
+|  57%  |    47 Hz  |  93%  |    29 Hz  |
+|  58%  |    46 Hz  |  94%  |    28 Hz  |
+|  59%  |    46 Hz  |  95%  |    28 Hz  |
+|  60%  |    45 Hz  |  96%  |    27 Hz  |
+|  61%  |    45 Hz  |  97%  |    27 Hz  |
+|  62%  |    44 Hz  |  98%  |    26 Hz  |
+|  63%  |    44 Hz  |  99%  |    26 Hz  |
+|  64%  |    43 Hz  | 100%  |    25 Hz  |
+|  65%  |    43 Hz  |       |           |
