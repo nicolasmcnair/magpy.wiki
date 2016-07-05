@@ -20,16 +20,35 @@ This establishes remote control over the Magstim, and starts the additional proc
 myMagstim.connect()
 ```
 
-<a name="status"></a>
-#### Magstim Status
-
-To get the status of the magstim you can call:
+Note that the Magstim class also provides a method for requesting/removing remote control from the Magstim, however usually this would not need to be called directly:
 
 ```
-myMagstim.getStatus()
+myMagstim.remoteControl(enable, receipt=False)
 ```
 
-This returns a tuple. If the Magstim reported the command was executed succesfully, the first entry in the tuple is a Boolean with a value of True while the second is a dict with the key `'instr'` containing the following keys:
+The argument `enable` is a Boolean with a value of `True `to enable remote control and `False `to disable control. To request confirmation of executing the command as well as the current Magstim status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`.
+
+If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the key `'instr'` (see instrument status under [Magstim Status and Parameters()](#param) below for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+
+<a name="disconnect"></a>
+#### Disconnecting
+
+This removes remote control over the Magstim, and stops the additional processes that were created for controlling the serial port and maintaining contact with the Magstim. This relinquishes ownership of the serial port.
+
+```
+myMagstim.disconnect()
+```
+
+<a name="param"></a>
+#### Magstim Status and Parameters
+
+To get the current instrument status and stimulation parameters of the Magstim unit you can call:
+
+```
+myMagstim.getParameters()
+```
+
+This returns a tuple. If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the keys `'instr'` (instrument status) and `'magstim_param'` (stimulation parameters). The dict `'instr'` contains the following keys:
 
 >'standby':       1 if the stimulator is in standy, 0 otherwise
 
@@ -47,22 +66,11 @@ This returns a tuple. If the Magstim reported the command was executed succesful
 
 >'remote_status': 1 if remote control has been established, 0 otherwise
 
-If there was an error in executing the command, the first item will be a Boolean with a value of False and the second item will be a string providing an error message.
-
-<a name="param"></a>
-#### Magstim Parameters
-
-To get the stimulation parameters (i.e., power intensity) of the magstim you can call:
-
-```
-myMagstim.getParameters()
-```
-
-This returns a tuple. If the Magstim reported the command was executed succesfully, the first entry in the tuple is a Boolean with a value of True while the second is a dict with the key `'magstim_param'` containing the following key:
+The dict `'magstim_param'` contains the following key:
 
 >'power': the current power setting of the Magstim
 
-If there was an error in executing the command, the first item will be a Boolean with a value of False and the second item will be a string providing an error message.
+If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
 
 <a name="temp"></a>
 #### Coil Temperature
@@ -73,7 +81,7 @@ To get the temperature of the coil, call:
 myMagstim.getTemperature()
 ```
 
-This returns a tuple. If the Magstim reported the command was executed succesfully, the first entry in the tuple is a Boolean with a value of True while the second is a dict with the key `'magstim_param'` containing the following key:
+This returns a tuple. If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the key `'magstim_temp'` containing the following key:
 
 >'coil1_temp': the current temperature of 1st coil winding
 
@@ -81,4 +89,17 @@ This returns a tuple. If the Magstim reported the command was executed succesful
 
 Note that coil1 and coil2 refer to the two windings in a figure-8 double coil. I'm unsure what the exact return values you would get from a single coil would be.
 
-If there was an error in executing the command, the first item will be a Boolean with a value of False and the second item will be a string providing an error message.
+If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+
+<a name="power"></a>
+#### Set Power
+
+To change the power intensity, call:
+
+```
+myMagstim.setPower(newPower, receipt=False, delay=False)
+```
+
+The argument `enable` is a Boolean with a value of `True `to enable remote control and `False `to disable control. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) below), set the `receipt` argument to `True`. When `False `(default) the return value is `None`.
+
+If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
