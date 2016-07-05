@@ -6,6 +6,7 @@
 
 **Using MagPy**
 * **[[Important Note for Windows Users|Important Note for Windows Users]]**
+* **[[Importing MagPy|Importing MagPy]]**
 * **[[Magstim class|Magstim class]]**
  * **[[Initialising|Magstim class#init]]**
  * **[[Connecting|Magstim class#connect]]**
