@@ -11,6 +11,8 @@ myMagstim = magstim.Magstim('COM1')
 
 This also creates two additional Python processes; one for the purposes of directly controlling the serial port and another for maintaining constant contact with the Magstim. To begin sending commands to the Magstim, and start the additional Python processes, you must first call: `connect()`.
 
+Throughout this wiki, the object name "myMagstim" is used as a placeholder for the `magstim` object created when initialising.
+
 <a name="connect"></a>
 #### Connecting
 
