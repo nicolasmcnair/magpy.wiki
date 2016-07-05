@@ -5,3 +5,5 @@
 * **[[License|License]]**
 
 **Using MagPy**
+* **[[Magstim class|Magstim class]]**
+*  [Initialising](#init)
