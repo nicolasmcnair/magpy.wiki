@@ -1,1 +1,1 @@
-This project is licensed using the GNU General Public License v3. See the [[license|..magpy/license]] file for details.
+This project is licensed using the GNU General Public License v3. See the [[license|../magpy/license]] file for details.
