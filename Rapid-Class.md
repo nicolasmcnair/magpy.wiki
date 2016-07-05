@@ -84,5 +84,25 @@ To request confirmation of executing the command as well as the current Rapid st
 
 If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters()](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
 
-Note that in rTMS mode, the maximum power setting that can be specified is determined by the frequency of the current train as follows:
+Note that the maximum frequency that can be specified is determined by the current power setting as follows:
+
+| Power | Frequency |
+| ----- |:---------:|
+| 1-30% |   100 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+|  31%  |    98 Hz  |
+
 
