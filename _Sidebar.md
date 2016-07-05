@@ -6,4 +6,4 @@
 
 **Using MagPy**
 * **[[Magstim class|Magstim class]]**
-*  [Initialising](#init)
+ * **[Initialising](#init)**
