@@ -35,7 +35,7 @@ If the Magstim reported the command was executed successfully, the first entry i
 <a name="disconnect"></a>
 #### Disconnecting
 
-This removes remote control over the Magstim, and stops the additional processes that were created for controlling the serial port and maintaining contact with the Magstim. This relinquishes ownership of the serial port.
+This disables remote control of the Magstim, and stops the additional processes that were created for controlling the serial port and maintaining contact with the Magstim. It also relinquishes ownership of the serial port.
 
 ```
 myMagstim.disconnect()
