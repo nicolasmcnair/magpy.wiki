@@ -25,3 +25,5 @@
  * **[[Set Power|Rapid class#power]]**
  * **[[Accessing Repetitive TMS|Rapid class#rtms]]**
 * **[[The QuickFire Serial Cable|The QuickFire Serial Cable]]**
+
+**Timing Validation**
