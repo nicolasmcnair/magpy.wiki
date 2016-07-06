@@ -152,7 +152,7 @@ Then to trigger the pulse, call:
 myMagstim.quickFire()
 ```
 
-The delay between calling `quickFire()` and eliciting the TMS pulse should be less than 1 ms. Note that you must reset the RTS pin by calling `resetQuickFire()` before another pulse can be generated the same way.
+The delay between calling `quickFire()` and eliciting the TMS pulse should be less than 1 ms. Note that you must reset the RTS pin by calling `resetQuickFire()` before another pulse can be generated the same way. However, you will need to leave a small delay (e.g., 1ms) between calling quickFire and then call resetQuickFire - otherwise the TTL signal may not register. 
 
 <a name="accuracy"></a>
 ##### A Note on Ensuring Accurate Timing of TMS Pulses
