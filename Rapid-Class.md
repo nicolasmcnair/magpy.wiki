@@ -13,7 +13,7 @@ This returns a tuple. If the Rapid reported the command was executed successfull
 
 The dict `'rapid'` contains the following keys:
 
->'enhanced_power_mode':     1 if the enhanced power mode has been enabled, 0 otherwise
+>'enhanced_power_mode':     1 if the enhanced-power mode has been enabled, 0 otherwise
 
 >'train':                   1 if rTMS train is underway, 0 if not
 
@@ -44,7 +44,7 @@ If there was an error in executing the command, the first item will be a Boolean
 <a name="power"></a>
 #### Set Power
 
-The Rapid<sup>2</sup> is able to modify the intensity of its pulses to up to 110%. However, in order to go higher than 100% enhanced power mode must first be enabled. Note that this lowers the maximum frequency of firing pulses to 0.5 Hz (once every 2 s). To enable/disable enhanced power mode, call:
+The Rapid<sup>2</sup> is able to modify the intensity of its pulses to up to 110%. However, in order to go higher than 100% enhanced-power mode must first be enabled. Note that this lowers the maximum frequency of firing pulses to 0.5 Hz (once every 2 s). To enable/disable enhanced-power mode, call:
 
 ```
 myMagstim.enhancedPowerMode(enable, receipt=False)
