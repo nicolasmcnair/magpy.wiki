@@ -67,7 +67,7 @@ Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per
 <a name="rtms"></a>
 #### Accessing Repetitive TMS
 
-By default the Rapid is placed in single-pulse mode. This means that a pulse can only be sent at most once every second. To enable rTMS mode, you must first call `setDuration(1)` (or `setDuration(1,True)` to receive confirmation). This then allows all rTMS settings to be changed and trains to be run. Note that enhanced power mode is automatically disabled in rTMS mode.
+By default the Rapid is placed in single-pulse mode. This means that a pulse can only be sent at most once every second. To enable rTMS mode, you must first call `setDuration(1)` (or `setDuration(1,True)` to receive confirmation). This then allows all rTMS settings to be changed and trains to be run. Note that enhanced-power mode is automatically disabled in rTMS mode. To return to single-pulse mode, call `setDuration(0)`.
 
 The rTMS settings (Duration, Frequency, and Number of Pulses) can be changed by calling the following:
 ```
