@@ -6,7 +6,7 @@ PscyhoPy provides scripts for testing the reliability of screen 'flips' (when th
 ![Flip Timing](https://github.com/nicolasmcnair/magpy/blob/master/images/FlipTiming.png)
 
 #### Stimulus Timing
-Stimulus timing was tested using PsychoPy by presenting a number of trials each containing four successive stimuli. The duration of each individual stimulus was assessed using the flip times reported by PsycoPy. In addition, the trial duration (calculated from the onset of the first stimulus and the offset of the fourth) was also measured. The test was conducted once to get baseline performance and once with MagPy enabled. The deviations of each measurement from the expected duration are plotted below:
+Stimulus timing was tested using PsychoPy by presenting a number of trials each containing four successive stimuli. The duration of each individual stimulus (60 Hz refresh rate) was assessed using the flip times reported by PsycoPy. In addition, the trial duration (calculated from the onset of the first stimulus and the offset of the fourth) was also measured. The test was conducted once to get baseline performance and once with MagPy enabled. The deviations of each measurement from the expected duration are plotted below:
 
 ![Stimulus Timing](https://github.com/nicolasmcnair/magpy/blob/master/images/StimulusTiming.png)
 
