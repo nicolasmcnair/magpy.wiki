@@ -30,7 +30,7 @@ myMagstim.remoteControl(enable, receipt=False)
 
 The argument `enable` is a Boolean with a value of `True `to enable remote control and `False `to disable control. To request confirmation of executing the command as well as the current Magstim status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`.
 
-If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the key `'instr'` (see instrument status under [Magstim Status and Parameters()](#param) below for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the key `'instr'` (see instrument status under [Magstim Status and Parameters](#param) below for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
 
 <a name="disconnect"></a>
 #### Disconnecting
@@ -102,7 +102,7 @@ To change the stimulation intensity, call:
 myMagstim.setPower(newPower, receipt=False, delay=False)
 ```
 
-The argument `newPower` is an int with a value of 0-100 relating to the maximum stimulator output. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) above), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
+The argument `newPower` is an int with a value of 0-100 relating to the maximum stimulator output. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters](#param) above), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
 
 Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay `to `True `(default is `False`).
 
@@ -136,7 +136,7 @@ MagPy provides two methods for triggering a TMS pulse in the stimulator. The fir
 myMagstim.fire(receipt=False)
 ```
 
-The stimulator must be currently armed in order for a pulse to occur. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) above), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
+The stimulator must be currently armed in order for a pulse to occur. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters](#param) above), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
 
 The delay between sending the fire command and actually eliciting the TMS pulse will vary between systems. Based on testing, on a Rapid<sup>2</sup> system the delay will usually be between 4.5 and 5.5 ms while on a 200<sup>2</sup> or BiStim<sup>2</sup> system it will usually be between 6.5 and 8.5 ms.
 
