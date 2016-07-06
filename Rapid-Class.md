@@ -76,7 +76,7 @@ myMagstim.setFrequency(newFrequency, receipt=False)
 myMagstim.setNPulses(newNPulses, receipt=False)
 ```
 
-The argument `newDuration` specifies the duration of the rTMS train in tenths of a second (1-999). The argument `newFrqeuency` specifies the frequency of the rTMS train in tenths of a Hz (1-1000). The argument `newNPulses` specifies the number of pulses in the rTMS train (1-1000). 
+The argument `newDuration` specifies the duration of the rTMS train in tenths of a second (1-999). The argument `newFrequency` specifies the frequency of the rTMS train in tenths of a Hz (1-9999). The argument `newNPulses` specifies the number of pulses in the rTMS train (1-1000). 
 
 Note that there is a dependent relationship between the rTMS parameters, and changing one will update one of the other parameters automatically. Changing the `Frequency` will automatically update the `NPulses` parameter based on the current `Duration `parameter setting. Changing the `Duration` parameter will automatically update the `NPulses` parameter based on the current `Frequency` parameter setting. Changing the `NPulses` parameter will automatically update the `Duration` parameter (this cannot exceed 10 s) based on the current `Frequency` parameter setting.
 
