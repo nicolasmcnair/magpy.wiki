@@ -52,7 +52,7 @@ myMagstim.enhancedPowerMode(enable, receipt=False)
 
 The argument `enable` is a Boolean with a value of `True `to enable enhanced-power mode and `False `to disable this mode. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`.
 
-If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters()](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
 
 To change the stimulation intensity, call:
 
@@ -82,7 +82,7 @@ Note that there is a dependent relationship between the rTMS parameters, and cha
 
 To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`.
 
-If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters()](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
 
 Note that the maximum frequency that can be specified is determined by the current power setting as follows:
 
