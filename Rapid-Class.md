@@ -60,7 +60,7 @@ To change the stimulation intensity, call:
 myMagstim.setPower(newPower, receipt=False, delay=False)
 ```
 
-The argument `newPower` is an int with a value of 0-100 (or 0-110 in enhanced power mode) relating to the maximum stimulator output. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
+The argument `newPower` is an int with a value of 0-100 (or 0-110 in enhanced-power mode) relating to the maximum stimulator output. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
 
 Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay `to `True `(default is `False`).
 
