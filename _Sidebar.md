@@ -27,3 +27,4 @@
 * **[[The QuickFire Serial Cable|The QuickFire Serial Cable]]**
 
 **Timing Validation**
+* **[[Effect of MagPy on Timing of Stimulus Delivery|Effect of MagPy on Timing of Stimulus Delivery]]**
