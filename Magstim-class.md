@@ -22,7 +22,7 @@ This establishes remote control over the Magstim, and starts the additional proc
 myMagstim.connect()
 ```
 
-Note that the Magstim class also provides a method for requesting/removing remote control from the Magstim, however usually this would not need to be called directly:
+Note that the Magstim class also provides a method for explicitly enabling/disabling remote control of the Magstim, however usually this would not need to be called directly:
 
 ```
 myMagstim.remoteControl(enable, receipt=False)
