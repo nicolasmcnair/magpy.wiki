@@ -1,4 +1,4 @@
-To being using MagPy, you must first place it somewhere on the Python path. This will allow MagPy to be imported from any project using: 
+To begin using MagPy, you must first place it somewhere on the Python path. This will allow MagPy to be imported from any project using: 
 
 ```
 import magpy
