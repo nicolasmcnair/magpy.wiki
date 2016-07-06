@@ -10,7 +10,7 @@ or
 from magpy import magstim
 ```
 
-Alternatively, you can place the individual files into the same directory as your script and call:
+Alternatively, you can place the individual source files (magstim.py and misc.py) into the same directory as your script and call:
 
 ```
 import magstim
