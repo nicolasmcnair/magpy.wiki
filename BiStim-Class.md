@@ -36,7 +36,7 @@ To change the intensity of the second pulse, call:
 myMagstim.setPowerB(newPower, receipt=False, delay=False)
 ```
 
-In both cases the argument `newPower` is an int with a value of 0-100 relating to the maximum stimulator output. To request confirmation of executing the command as well as the current BiStim status (see [BiStim Status and Parameters()](#param) above for details), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
+In both cases the argument `newPower` is an int with a value of 0-100 relating to the maximum stimulator output. To request confirmation of executing the command as well as the current BiStim status (see [BiStim Status and Parameters](#param) above for details), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
 
 Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay `to `True `(default is `False`).
 
@@ -53,7 +53,7 @@ myMagstim.highResolutionMode(enable, receipt=False)
 
 The argument `enable` is a Boolean with a value of `True `to enable high-resolution mode and `False `to disable this mode. To request confirmation of executing the command as well as the current BiStim status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`.
 
-If the BiStim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the key `'instr'` (see [BiStim Status and Parameters()](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+If the BiStim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the key `'instr'` (see [BiStim Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
 
 To set the inter-pulse interval, call:
 
