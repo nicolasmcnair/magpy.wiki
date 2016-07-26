@@ -28,9 +28,9 @@ Note that the Magstim class also provides a method for explicitly enabling/disab
 myMagstim.remoteControl(enable, receipt=False)
 ```
 
-The argument `enable` is a Boolean with a value of `True `to enable remote control and `False `to disable control. To request confirmation of executing the command as well as the current Magstim status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`.
+The argument `enable` is a Boolean with a value of `True` to enable remote control and `False` to disable control. To request confirmation of executing the command as well as the current Magstim status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`.
 
-If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the key `'instr'` (see instrument status under [Magstim Status and Parameters](#param) below for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the key `'instr'` (see instrument status under [Magstim Status and Parameters](#param) below for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
 
 <a name="disconnect"></a>
 #### Disconnecting
@@ -72,7 +72,7 @@ The dict `'magstim_param'` contains the following key:
 
 >'power': the current power setting of the Magstim
 
-If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
 
 <a name="temp"></a>
 #### Coil Temperature
@@ -83,7 +83,7 @@ To get the temperature of the coil, call:
 myMagstim.getTemperature()
 ```
 
-This returns a tuple. If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the key `'magstim_temp'` containing the following key:
+This returns a tuple. If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the key `'magstim_temp'` containing the following key:
 
 >'coil1_temp': the current temperature of 1st coil winding
 
@@ -91,7 +91,7 @@ This returns a tuple. If the Magstim reported the command was executed successfu
 
 Note that coil1 and coil2 refer to the two windings in a figure-8 double coil. I'm unsure what the exact return values you would get from a single coil would be.
 
-If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
 
 <a name="power"></a>
 #### Set Power
@@ -102,9 +102,9 @@ To change the stimulation intensity, call:
 myMagstim.setPower(newPower, receipt=False, delay=False)
 ```
 
-The argument `newPower` is an int with a value of 0-100 relating to the maximum stimulator output. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters](#param) above), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
+The argument `newPower` is an int with a value of 0-100 relating to the maximum stimulator output. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters](#param) above), set the `receipt` argument to `True`. When `False` (default) the return value is `None`. 
 
-Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay `to `True `(default is `False`).
+Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay` to `True` (default is `False`).
 
 <a name="arm"></a>
 #### Arming and Disarming
@@ -115,9 +115,9 @@ To arm the stimulator, call:
 myMagstim.arm(receipt=False, delay=False)
 ```
 
-To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) above), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
+To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) above), set the `receipt` argument to `True`. When `False` (default) the return value is `None`. 
 
-Note that you must allow 1 s for the stimulator to arm. To enforce this delay, set the argument `delay `to `True `(default is `False`).
+Note that you must allow 1 s for the stimulator to arm. To enforce this delay, set the argument `delay` to `True` (default is `False`).
 
 To disarm the stimulator, call:
 
@@ -136,7 +136,7 @@ MagPy provides two methods for triggering a TMS pulse in the stimulator. The fir
 myMagstim.fire(receipt=False)
 ```
 
-The stimulator must be currently armed in order for a pulse to occur. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters](#param) above), set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
+The stimulator must be currently armed in order for a pulse to occur. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters](#param) above), set the `receipt` argument to `True`. When `False` (default) the return value is `None`. 
 
 The delay between sending the fire command and actually eliciting the TMS pulse will vary between systems. Based on testing, on a Rapid<sup>2</sup> system the delay will usually be between 4.5 and 5.5 ms while on a 200<sup>2</sup> or BiStim<sup>2</sup> system it will usually be between 6.5 and 8.5 ms.
 
@@ -152,21 +152,21 @@ Then to trigger the pulse, call:
 myMagstim.quickFire()
 ```
 
-The delay between calling `quickFire()` and eliciting the TMS pulse should be less than 1 ms. Note that you must reset the RTS pin by calling `resetQuickFire()` before another pulse can be generated the same way. However, you will need to leave a small delay (e.g., 1ms) between calling quickFire and then call resetQuickFire - otherwise the TTL signal may not register. 
+The delay between calling `quickFire()` and eliciting the TMS pulse should be less than 1 ms. Note that you must reset the RTS pin by calling `resetQuickFire()` before another pulse can be generated the same way. However, you will need to leave a small delay (e.g., 1 ms) between calling quickFire and then call resetQuickFire - otherwise the TTL signal may not register. 
 
 <a name="accuracy"></a>
 ##### A Note on Ensuring Accurate Timing of TMS Pulses
 When MagPy creates the Magstim object, it also creates a process that is responsible for maintaining frequent contact with the Magstim (polling twice every second). This is necessary, otherwise the Magstim will disarm (if armed) and disable remote control. This contact involves sending a `remoteControl()` command to the Magstim. Because of this, it is possible for a time-sensitive command (i.e., to fire) to be sent to the Magstim while the serial port is currently processing one of these polling commands - resulting in a delay of up to 10-15 ms.
 
-In order to prevent this from happening, you need to create a time window of privileged access to the serial port. This is done by 'poking' the Magstim prior to sending the time-sensitive command. This resets the timer on the polling process to 500ms; ensuring for that amount of time the serial port will be free to process commands as soon as they are received. To do this, call: 
+In order to prevent this from happening, you need to create a time window of privileged access to the serial port. This is done by 'poking' the Magstim prior to sending the time-sensitive command. This resets the timer on the polling process to 500 ms; ensuring for that amount of time the serial port will be free to process commands as soon as they are received. To do this, call: 
 
 ```
 myMagstim.poke(silent=False)
 ```
 
-The argument `silent` determines whether a command is sent to the Magstim when resetting the polling process. If `False` (default), a call to enable remote control is sent. If `True` no command is sent. When using `quickFire()` it is recommended that `silent `is left as `False`. This is because triggering a pulse via the TTL+ pin does **not** constitute a command in terms of maintaining contact. If the polling process was reset just prior to it sending one of its regular communications, it is possible that some variable delay might place the next poll beyond 1 s from the previous one.
+The argument `silent` determines whether a command is sent to the Magstim when resetting the polling process. If `False` (default), a call to enable remote control is sent. If `True` no command is sent. When using `quickFire()` it is recommended that `silent` is left as `False`. This is because triggering a pulse via the TTL+ pin does **not** constitute a command in terms of maintaining contact. If the polling process was reset just prior to it sending one of its regular communications, it is possible that some variable delay might place the next poll beyond 1 s from the previous one.
 
-Note also, while poking creates a 500ms time window to access the serial port uncontested, you must allow a certain amount of time for any current commands (including the poke command itself, unless `silent` is `True`) to finish processing. Therefore, the poke needs to occur a certain minimum time prior to firing. Conservatively speaking, approximately ~50ms should be more than adequate; ~25ms if ‘silently’ poking:
+Note also, while poking creates a 500 ms time window to access the serial port uncontested, you must allow a certain amount of time for any current commands (including the poke command itself, unless `silent` is `True`) to finish processing. Therefore, the poke needs to occur a certain minimum time prior to firing. Conservatively speaking, approximately ~50 ms should be more than adequate; ~25 ms if ‘silently’ poking:
 
 ```
 myMagstim.poke()
