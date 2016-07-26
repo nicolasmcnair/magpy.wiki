@@ -17,7 +17,7 @@ The dict `'rapid'` contains the following keys:
 
 >'train':                   1 if rTMS train is underway, 0 if not
 
->'wait':                    1 if currently in wait mode (enforced 500ms wait after every train), 0 if not
+>'wait':                    1 if currently in wait mode (enforced 500 ms wait after every train), 0 if not
 
 >'single_pulse_mode':       1 if a in single pulse mode, 0 if in rTMS mode
 
@@ -39,7 +39,7 @@ The dict `'rapid_param'` contains the following keys:
 
 >'wait': the current wait period after each train before another can begin
 
-If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
 
 <a name="power"></a>
 #### Set Power
@@ -50,9 +50,9 @@ The Rapid<sup>2</sup> is able to modify the intensity of its pulses to up to 110
 myMagstim.enhancedPowerMode(enable, receipt=False)
 ```
 
-The argument `enable` is a Boolean with a value of `True `to enable enhanced-power mode and `False `to disable this mode. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`.
+The argument `enable` is a Boolean with a value of `True` to enable enhanced-power mode and `False` to disable this mode. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`.
 
-If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
 
 To change the stimulation intensity, call:
 
@@ -60,9 +60,9 @@ To change the stimulation intensity, call:
 myMagstim.setPower(newPower, receipt=False, delay=False)
 ```
 
-The argument `newPower` is an int with a value of 0-100 (or 0-110 in enhanced-power mode) relating to the maximum stimulator output. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`. 
+The argument `newPower` is an int with a value of 0-100 (or 0-110 in enhanced-power mode) relating to the maximum stimulator output. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`. 
 
-Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay `to `True `(default is `False`).
+Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay` to `True` (default is `False`).
 
 <a name="rtms"></a>
 #### Accessing Repetitive TMS
@@ -78,11 +78,11 @@ myMagstim.setNPulses(newNPulses, receipt=False)
 
 The argument `newDuration` specifies the duration of the rTMS train in tenths of a second (1-999). The argument `newFrequency` specifies the frequency of the rTMS train in tenths of a Hz (1-9999). The argument `newNPulses` specifies the number of pulses in the rTMS train (1-1000). 
 
-Note that there is a dependent relationship between the rTMS parameters, and changing one will update one of the other parameters automatically. Changing the `Frequency` will automatically update the `NPulses` parameter based on the current `Duration `parameter setting. Changing the `Duration` parameter will automatically update the `NPulses` parameter based on the current `Frequency` parameter setting. Changing the `NPulses` parameter will automatically update the `Duration` parameter (this cannot exceed 10 s) based on the current `Frequency` parameter setting.
+Note that there is a dependent relationship between the rTMS parameters, and changing one will update one of the other parameters automatically. Changing the `Frequency` will automatically update the `NPulses` parameter based on the current `Duration` parameter setting. Changing the `Duration` parameter will automatically update the `NPulses` parameter based on the current `Frequency` parameter setting. Changing the `NPulses` parameter will automatically update the `Duration` parameter (this cannot exceed 10 s) based on the current `Frequency` parameter setting.
 
-To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False `(default) the return value is `None`.
+To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`.
 
-If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True `while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False `and the second item will be a string providing an error message.
+If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
 
 Note that the maximum frequency that can be specified is determined by the current power setting as follows:
 
