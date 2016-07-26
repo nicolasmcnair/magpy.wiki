@@ -9,6 +9,6 @@ The latency of QuickFire pulses was compared to those triggered via the parallel
 
 **Mac OSX**
 
-To test the QuickFire cable on OSX, a Tripplite High-Speed USA-19HS serial adapter was installed on an Apple Mac Pro. Fifty pulses triggered using the QuickFire cable were compared to the same number triggered via the `fire()` command. Zero onset was measured using a photodiode affixed to the top-left corner of the CRT monitor. The representation of the average onset time of each TMS pulse is displayed below, with the range between the fastest and slowest onset times again signified by the shaded area around each line (Note: the latencies in this figure have been shifted from the raw data to account for a single-frame video buffer delay):
+To test the QuickFire cable on OSX, a Tripplite High-Speed USA-19HS serial adapter was installed on an Apple Mac Pro. Fifty pulses triggered using the QuickFire cable were compared to the same number triggered via the `fire()` command. Zero onset was measured using a photodiode affixed to the top-left corner of the CRT monitor. The representation of the average onset time of each TMS pulse is displayed below, with the range between the fastest and slowest onset times again signified by the shaded area around each line:
 
 ![Rapid<sup>2</sup> Mac Trigger Latency](https://github.com/nicolasmcnair/magpy/blob/master/images/Rapid_MacTriggerLatency.png)
