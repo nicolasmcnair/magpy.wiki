@@ -124,3 +124,6 @@ Note that the maximum frequency that can be specified is determined by the curre
 |  63%  |    44 Hz  |  99%  |    26 Hz  |
 |  64%  |    43 Hz  | 100%  |    25 Hz  |
 |  65%  |    43 Hz  |       |           |
+
+For power intensities between 31-49 (inclusive), the formula is: `ceil(100-(2.5*(frequency-30)))`
+For power intensities between 50-100 (inclusive), the formula is: `ceil(50-(0.5*(frequency-50)))`
