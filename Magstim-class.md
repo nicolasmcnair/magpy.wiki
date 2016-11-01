@@ -52,7 +52,7 @@ myMagstim.getParameters()
 
 This returns a tuple. If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the keys `'instr'` (instrument status) and `'magstim_param'` (stimulation parameters). The dict `'instr'` contains the following keys:
 
->'standby':       1 if the stimulator is in standy, 0 otherwise
+>'standby':       1 if the stimulator is in standby, 0 otherwise
 
 >'armed':         1 if the stimulator is armed, 0 if disarmed
 
