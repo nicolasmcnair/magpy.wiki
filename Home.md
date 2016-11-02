@@ -2,5 +2,5 @@
 
 When used in an experimental context, it has minimal impact on concurrent timing of stimulus presentation.
 
-Through the use of the **QuickFire** serial cable, it also provides very low-latency triggering of TMS pulses.
+Through the use of the **QuickFire** serial cable, MagPy also provides very low-latency triggering of TMS pulses.
 
