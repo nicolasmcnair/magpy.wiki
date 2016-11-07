@@ -24,6 +24,7 @@
  * **[[RapidStatus and Parameters|Rapid class#param]]**
  * **[[Set Power|Rapid class#power]]**
  * **[[Accessing Repetitive TMS|Rapid class#rtms]]**
+* **[[Virtual stimulators|Virtual stimulators]]**
 * **[[The QuickFire Serial Cable|The QuickFire Serial Cable]]**
 
 **Timing Validation**
