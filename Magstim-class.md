@@ -3,7 +3,7 @@ The `magstim.Magstim` class is used to control 200<sup>2</sup> Magstim stimulato
 <a name="init"></a>
 #### Initialising
 
-To create a Magstim object you need to supply the address for the serial port. Usually this is 'COM1':
+To create a Magstim object you need to supply the address for the serial port. Usually this is 'COM1' or similar:
 
 ```
 myMagstim = magstim.Magstim('COM1')
