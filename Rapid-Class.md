@@ -9,7 +9,7 @@ To get the current instrument status and stimulation parameters of the Rapid uni
 myMagStim.getParameters()
 ```
 
-This returns a tuple. If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the keys `'instr'` (instrument status), `'rapid'` (rTMS status), and `'rapid_param'` (stimulation parameters). See [[Magstim Status and Parameters|Magstim class#param]] for details on the contents of the `instr` dict.
+This returns a tuple. If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` (instrument status), `'rapid'` (rTMS status), and `'rapid_param'` (stimulation parameters). See [[Magstim Status and Parameters|Magstim class#param]] for details on the contents of the `instr` dict.
 
 The dict `'rapid'` contains the following keys:
 
@@ -39,7 +39,7 @@ The dict `'rapid_param'` contains the following keys:
 
 >'wait': the current wait period after each train before another can begin
 
-If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
+If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
 <a name="power"></a>
 #### Set Power
@@ -52,7 +52,7 @@ myMagstim.enhancedPowerMode(enable, receipt=False)
 
 The argument `enable` is a Boolean with a value of `True` to enable enhanced-power mode and `False` to disable this mode. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`.
 
-If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
+If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
 To change the stimulation intensity, call:
 
@@ -82,7 +82,7 @@ Note that there is a dependent relationship between the rTMS parameters, and cha
 
 To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`.
 
-If the Rapid reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
+If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
 Note that the maximum frequency that can be specified is determined by the current power setting as follows:
 
