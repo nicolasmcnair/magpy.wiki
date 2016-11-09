@@ -30,7 +30,7 @@ myMagstim.remoteControl(enable, receipt=False)
 
 The argument `enable` is a Boolean with a value of `True` to enable remote control and `False` to disable control. To request confirmation of executing the command as well as the current Magstim status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`.
 
-If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the key `'instr'` (see instrument status under [Magstim Status and Parameters](#param) below for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
+If the Magstim reported the command was executed successfully, the first entry in the tuple is an integer (indicating the error status) with a value of 0 while the second is a dict with the key `'instr'` (see instrument status under [Magstim Status and Parameters](#param) below for details). If there was an error in executing the command, the first item will be a integer with a value of 1 or greater (the particular value indicating the type of error) and the second item will be a string providing an error message.
 
 <a name="disconnect"></a>
 #### Disconnecting
@@ -50,7 +50,7 @@ To get the current instrument status and stimulation parameters of the Magstim u
 myMagstim.getParameters()
 ```
 
-This returns a tuple. If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the keys `'instr'` (instrument status) and `'magstim_param'` (stimulation parameters). The dict `'instr'` contains the following keys:
+This returns a tuple. If the Magstim reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` (instrument status) and `'magstim_param'` (stimulation parameters). The dict `'instr'` contains the following keys:
 
 >'standby':       1 if the stimulator is in standby, 0 otherwise
 
@@ -72,7 +72,7 @@ The dict `'magstim_param'` contains the following key:
 
 >'power': the current power setting of the Magstim
 
-If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
+If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
 <a name="temp"></a>
 #### Coil Temperature
@@ -83,7 +83,7 @@ To get the temperature of the coil, call:
 myMagstim.getTemperature()
 ```
 
-This returns a tuple. If the Magstim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the key `'magstim_temp'` containing the following key:
+This returns a tuple. If the Magstim reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the key `'magstim_temp'` containing the following key:
 
 >'coil1_temp': the current temperature of 1st coil winding
 
@@ -91,7 +91,7 @@ This returns a tuple. If the Magstim reported the command was executed successfu
 
 Note that coil1 and coil2 refer to the two windings in a figure-8 double coil. I'm unsure what the exact return values you would get from a single coil would be.
 
-If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
+If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
 <a name="power"></a>
 #### Set Power
@@ -117,7 +117,7 @@ myMagstim.arm(receipt=False, delay=False)
 
 To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) above), set the `receipt` argument to `True`. When `False` (default) the return value is `None`. 
 
-Note that you must allow 1 s for the stimulator to arm. To enforce this delay, set the argument `delay` to `True` (default is `False`).
+Note that you must allow around 1 s for the stimulator to arm. To enforce a 1.5s delay, set the argument `delay` to `True` (default is `False`).
 
 To disarm the stimulator, call:
 
