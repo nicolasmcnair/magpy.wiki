@@ -9,7 +9,7 @@ To get the current instrument status and stimulation parameters of the BiStim un
 myMagStim.getParameters()
 ```
 
-This returns a tuple. If the BiStim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the keys `'instr'` (instrument status) and `'bistim_param'` (stimulation parameters). See [[Magstim Status and Parameters|Magstim class#param]] for details on the contents of the `instr` dict.
+This returns a tuple. If the BiStim reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` (instrument status) and `'bistim_param'` (stimulation parameters). See [[Magstim Status and Parameters|Magstim class#param]] for details on the contents of the `instr` dict.
 
 The dict `'bistim_param'` contains the following keys:
 
@@ -19,7 +19,7 @@ The dict `'bistim_param'` contains the following keys:
 
 >'pp_offset': the current inter-pulse interval (if high-resolution mode is enabled, this is in tenths of ms; if this mode is not enabled, this is in ms).
 
-If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
+If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
 <a name="power"></a>
 #### Set Power
@@ -53,7 +53,7 @@ myMagstim.highResolutionMode(enable, receipt=False)
 
 The argument `enable` is a Boolean with a value of `True` to enable high-resolution mode and `False` to disable this mode. To request confirmation of executing the command as well as the current BiStim status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`.
 
-If the BiStim reported the command was executed successfully, the first entry in the tuple is a Boolean with a value of `True` while the second is a dict with the key `'instr'` (see [BiStim Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be a Boolean with a value of `False` and the second item will be a string providing an error message.
+If the BiStim reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the key `'instr'` (see [BiStim Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
 To set the inter-pulse interval, call:
 
