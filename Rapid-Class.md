@@ -67,7 +67,7 @@ Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per
 <a name="rtms"></a>
 #### Accessing Repetitive TMS
 
-By default the Rapid is placed in single-pulse mode. This means that a pulse can only be sent at most once every second. To enable rTMS mode, you must first call `setDuration(1)` (or `setDuration(1,True)` to receive confirmation). This then allows all rTMS settings to be changed and trains to be run. Note that enhanced-power mode is automatically disabled in rTMS mode. To return to single-pulse mode, call `setDuration(0)`.
+By default the Rapid is placed in single-pulse mode. This means that a pulse can only be sent at most once every second. To enable rTMS mode, you must first call `setDuration(1)` (or `setDuration(1,True)` to receive confirmation) [N.B. In version 1.1+ you can enable/disable rTMS mode by calling `rTMSMode(enable=True)` or `rTMSMode(enable=False)`]. This then allows all rTMS settings to be changed and trains to be run. Note that enhanced-power mode is automatically disabled in rTMS mode. To return to single-pulse mode, call `setDuration(0)`.
 
 The rTMS settings (Duration, Frequency, and Number of Pulses) can be changed by calling the following:
 ```
@@ -78,53 +78,170 @@ myMagstim.setNPulses(newNPulses, receipt=False)
 
 The argument `newDuration` specifies the duration of the rTMS train in tenths of a second (1-100). The argument `newFrequency` specifies the frequency of the rTMS train in tenths of a Hz (1-1000). The argument `newNPulses` specifies the number of pulses in the rTMS train (1-1000). 
 
-Note that there is a dependent relationship between the rTMS parameters, and changing one will update one of the other parameters automatically. Changing the `Frequency` will automatically update the `NPulses` parameter based on the current `Duration` parameter setting. Changing the `Duration` parameter will automatically update the `NPulses` parameter based on the current `Frequency` parameter setting. Changing the `NPulses` parameter will automatically update the `Duration` parameter (this cannot exceed 10 s) based on the current `Frequency` parameter setting.
+Note, in version 1.1+ there is a dependent relationship between the rTMS parameters, and changing one will update one of the other parameters automatically. Changing the `Frequency` will automatically update the `NPulses` parameter based on the current `Duration` parameter setting. Changing the `Duration` parameter will automatically update the `NPulses` parameter based on the current `Frequency` parameter setting. Changing the `NPulses` parameter will automatically update the `Duration` parameter (this cannot exceed 10 s) based on the current `Frequency` parameter setting.
 
 To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`.
 
 If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
-Note that the maximum frequency that can be specified is determined by the current power setting as follows:
+------
+The maximum frequency that can be specified for a Super Rapid<sup>2</sup> is determined by the current power setting as follows:
 
-| Power | Frequency | Power | Frequency |
-|:-----:|:---------:|:-----:|:---------:|
-| 1-30% |   100 Hz  |  66%  |    42 Hz  |
-|  31%  |    98 Hz  |  67%  |    42 Hz  |
-|  32%  |    95 Hz  |  68%  |    41 Hz  |
-|  33%  |    93 Hz  |  69%  |    41 Hz  |
-|  34%  |    90 Hz  |  70%  |    40 Hz  |
-|  35%  |    88 Hz  |  71%  |    40 Hz  |
-|  36%  |    85 Hz  |  72%  |    39 Hz  |
-|  37%  |    83 Hz  |  73%  |    39 Hz  |
-|  38%  |    80 Hz  |  74%  |    38 Hz  |
-|  39%  |    78 Hz  |  75%  |    38 Hz  |
-|  40%  |    75 Hz  |  76%  |    37 Hz  |
-|  41%  |    73 Hz  |  77%  |    37 Hz  |
-|  42%  |    70 Hz  |  78%  |    36 Hz  |
-|  43%  |    68 Hz  |  79%  |    36 Hz  |
-|  44%  |    65 Hz  |  80%  |    35 Hz  |
-|  45%  |    63 Hz  |  81%  |    35 Hz  |
-|  46%  |    60 Hz  |  82%  |    34 Hz  |
-|  47%  |    58 Hz  |  83%  |    34 Hz  |
-|  48%  |    55 Hz  |  84%  |    33 Hz  |
-|  49%  |    53 Hz  |  85%  |    33 Hz  |
-|  50%  |    50 Hz  |  86%  |    32 Hz  |
-|  51%  |    50 Hz  |  87%  |    32 Hz  |
-|  52%  |    49 Hz  |  88%  |    31 Hz  |
-|  53%  |    49 Hz  |  89%  |    31 Hz  |
-|  54%  |    48 Hz  |  90%  |    30 Hz  |
-|  55%  |    48 Hz  |  91%  |    30 Hz  |
-|  56%  |    47 Hz  |  92%  |    29 Hz  |
-|  57%  |    47 Hz  |  93%  |    29 Hz  |
-|  58%  |    46 Hz  |  94%  |    28 Hz  |
-|  59%  |    46 Hz  |  95%  |    28 Hz  |
-|  60%  |    45 Hz  |  96%  |    27 Hz  |
-|  61%  |    45 Hz  |  97%  |    27 Hz  |
-|  62%  |    44 Hz  |  98%  |    26 Hz  |
-|  63%  |    44 Hz  |  99%  |    26 Hz  |
-|  64%  |    43 Hz  | 100%  |    25 Hz  |
-|  65%  |    43 Hz  |       |           |
+**Super Rapid:**
+
+| Power | Frequency |
+|:-----:|:---------:|
+| 1-30% |   100 Hz  |
+|  31%  |    98 Hz  |
+|  32%  |    95 Hz  |
+|  33%  |    93 Hz  |
+|  34%  |    90 Hz  |
+|  35%  |    41 Hz  |
+|  36%  |    41 Hz  |
+|  37%  |    39 Hz  |
+|  38%  |    39 Hz  |
+|  39%  |    38 Hz  |
+|  40%  |    37 Hz  |
+|  41%  |    36 Hz  |
+|  42%  |    34 Hz  |
+|  43%  |    33 Hz  |
+|  44%  |    33 Hz  |
+|  45%  |    33 Hz  |
+|  46%  |    33 Hz  |
+|  47%  |    33 Hz  |
+|  48%  |    32 Hz  |
+|  49%  |    31 Hz  |
+|  50%  |    30 Hz  |
+|  51%  |    30 Hz  |
+|  52%  |    29 Hz  |
+|  53%  |    29 Hz  |
+|  54%  |    28 Hz  |
+|  55%  |    28 Hz  |
+|  56%  |    27 Hz  |
+|  57%  |    27 Hz  |
+|  58%  |    26 Hz  |
+|  59%  |    26 Hz  |
+|  60%  |    25 Hz  |
+|  61%  |    45 Hz  |
+|  62%  |    44 Hz  |
+|  63%  |    44 Hz  |
+|  64%  |    43 Hz  |
+|  65%  |    43 Hz  |
+|  66%  |    42 Hz  |
+|  67%  |    42 Hz  |
+|  68%  |    41 Hz  |
+|  69%  |    41 Hz  |
+|  70%  |    40 Hz  |
+|  71%  |    40 Hz  |
+|  72%  |    39 Hz  |
+|  73%  |    39 Hz  |
+|  74%  |    38 Hz  |
+|  75%  |    38 Hz  |
+|  76%  |    37 Hz  |
+|  77%  |    37 Hz  |
+|  78%  |    36 Hz  |
+|  79%  |    36 Hz  |
+|  80%  |    35 Hz  |
+|  81%  |    35 Hz  |
+|  82%  |    34 Hz  |
+|  83%  |    34 Hz  |
+|  84%  |    33 Hz  |
+|  85%  |    33 Hz  |
+|  86%  |    32 Hz  |
+|  87%  |    32 Hz  |
+|  88%  |    31 Hz  |
+|  89%  |    31 Hz  |
+|  90%  |    30 Hz  |
+|  91%  |    30 Hz  |
+|  92%  |    29 Hz  |
+|  93%  |    29 Hz  |
+|  94%  |    28 Hz  |
+|  95%  |    28 Hz  |
+|  96%  |    27 Hz  |
+|  97%  |    27 Hz  |
+|  98%  |    26 Hz  |
+|  99%  |    26 Hz  |
+| 100%  |    25 Hz  |
 
 For power intensities between 31-49 (inclusive), the max frequency is: `ceil(100-(2.5*(power-30)))`
 
 For power intensities between 50-100 (inclusive), the max frequency is: `ceil(50-(0.5*(power-50)))`
+
+------
+The maximum frequency that can be specified for a Standard Rapid<sup>2</sup> is determined by the current power setting as follows:
+
+**Standard Rapid:**
+
+| Power | Frequency | 
+|:-----:|:---------:|
+| 1-30% |    50 Hz  |
+|  31%  |    46 Hz  |
+|  32%  |    45 Hz  |
+|  33%  |    44 Hz  |
+|  34%  |    42 Hz  |
+|  35%  |    41 Hz  |
+|  36%  |    41 Hz  |
+|  37%  |    39 Hz  |
+|  38%  |    39 Hz  |
+|  39%  |    38 Hz  |
+|  40%  |    37 Hz  |
+|  41%  |    36 Hz  |
+|  42%  |    34 Hz  |
+|  43%  |    33 Hz  |
+|  44%  |    33 Hz  |
+|  45%  |    33 Hz  |
+|  46%  |    33 Hz  |
+|  47%  |    33 Hz  |
+|  48%  |    32 Hz  |
+|  49%  |    31 Hz  |
+|  50%  |    30 Hz  |
+|  51%  |    30 Hz  |
+|  52%  |    29 Hz  |
+|  53%  |    29 Hz  |
+|  54%  |    28 Hz  |
+|  55%  |    28 Hz  |
+|  56%  |    27 Hz  |
+|  57%  |    27 Hz  |
+|  58%  |    26 Hz  |
+|  59%  |    26 Hz  |
+|  60%  |    25 Hz  |
+|  61%  |    25 Hz  |
+|  62%  |    24 Hz  |
+|  63%  |    24 Hz  |
+|  64%  |    23 Hz  |
+|  65%  |    23 Hz  |
+|  66%  |    22 Hz  |
+|  67%  |    22 Hz  |
+|  68%  |    21 Hz  |
+|  69%  |    21 Hz  |
+|  70%  |    20 Hz  |
+|  71%  |    20 Hz  |
+|  72%  |    20 Hz  |
+|  73%  |    20 Hz  |
+|  74%  |    19 Hz  |
+|  75%  |    19 Hz  |
+|  76%  |    19 Hz  |
+|  77%  |    19 Hz  |
+|  78%  |    19 Hz  |
+|  79%  |    18 Hz  |
+|  80%  |    18 Hz  |
+|  81%  |    18 Hz  |
+|  82%  |    18 Hz  |
+|  83%  |    18 Hz  |
+|  84%  |    18 Hz  |
+|  85%  |    17 Hz  |
+|  86%  |    17 Hz  |
+|  87%  |    17 Hz  |
+|  88%  |    17 Hz  |
+|  89%  |    17 Hz  |
+|  90%  |    17 Hz  |
+|  91%  |    17 Hz  |
+|  92%  |    16 Hz  |
+|  93%  |    16 Hz  |
+|  94%  |    16 Hz  |
+|  95%  |    16 Hz  |
+|  96%  |    16 Hz  |
+|  97%  |    16 Hz  |
+|  98%  |    15 Hz  |
+|  99%  |    15 Hz  |
+| 100%  |    15 Hz  |
