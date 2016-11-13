@@ -50,7 +50,7 @@ The Rapid<sup>2</sup> is able to modify the intensity of its pulses to up to 110
 myMagstim.enhancedPowerMode(enable, receipt=False)
 ```
 
-The argument `enable` is a Boolean with a value of `True` to enable enhanced-power mode and `False` to disable this mode. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`.
+The argument `enable` is a Boolean with a value of `True` to enable enhanced-power mode and `False` to disable this mode. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`. N.B. In 1.1+ disabling enhanced-power mode will automatically reduce the power to 100% MSO if currently greater.
 
 If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
@@ -63,6 +63,8 @@ myMagstim.setPower(newPower, receipt=False, delay=False)
 The argument `newPower` is an int with a value of 0-100 (or 0-110 in enhanced-power mode) relating to the maximum stimulator output. To request confirmation of executing the command as well as the current Rapid status, set the `receipt` argument to `True`. When `False` (default) the return value is `None`. 
 
 Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay` to `True` (default is `False`).
+
+
 
 <a name="rtms"></a>
 #### Accessing Repetitive TMS
