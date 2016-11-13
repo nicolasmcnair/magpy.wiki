@@ -64,7 +64,7 @@ The argument `newPower` is an int with a value of 0-100 (or 0-110 in enhanced-po
 
 Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay` to `True` (default is `False`).
 
-
+Note also that in Single-Pulse mode the current power level dictates the maximum firing rate for the stimulator: 1/s at 0-100% MSO; and 1/2s at 101-110% MSO. In Repetitive mode, there is a mandatory 1 s wait between trains.
 
 <a name="rtms"></a>
 #### Accessing Repetitive TMS
