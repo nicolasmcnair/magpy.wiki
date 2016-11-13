@@ -40,6 +40,8 @@ In both cases the argument `newPower` is an int with a value of 0-100 relating t
 
 Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per unit increase in power. To enforce this delay, set the argument `delay` to `True` (default is `False`).
 
+Note also that in Simultaneous Discharge mode (inter-pulse interval 0 ms) the current power level dictates the maximum firing rate for the stimulator: 1/2s at 0-49% MSO; 1/3s at 50-79% MSO; and 1/4s at 80-100% MSO. However, in BiStim mode the maximum firing rate is always 1/4s.
+
 <a name="interval"></a>
 #### Changing the Inter-Pulse Interval
 
