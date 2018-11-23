@@ -13,11 +13,11 @@ This returns a tuple. If the BiStim reported the command was executed successful
 
 The dict `'bistim_param'` contains the following keys:
 
->'power_a': the current power setting of the first pulse
+>'powerA': the current power setting of the first pulse
 
->'power_b': the current power setting of the second pulse
+>'powerB': the current power setting of the second pulse
 
->'pp_offset': the current inter-pulse interval (if high-resolution mode is enabled, this is in tenths of ms; if this mode is not enabled, this is in ms).
+>'ppOffset': the current inter-pulse interval (if high-resolution mode is enabled, this is in tenths of ms; if this mode is not enabled, this is in ms).
 
 If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
