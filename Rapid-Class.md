@@ -82,7 +82,7 @@ myMagstim.setFrequency(newFrequency, receipt=False)
 myMagstim.setNPulses(newNPulses, receipt=False)
 ```
 
-The argument `newDuration` specifies the duration of the rTMS train in tenths of a second (1-100). The argument `newFrequency` specifies the frequency of the rTMS train in tenths of a Hz (1-1000). The argument `newNPulses` specifies the number of pulses in the rTMS train (1-1000).
+In versions prior to 1.2, the argument `newDuration` specifies the duration of the rTMS train in tenths of a second, the argument `newFrequency` specifies the frequency of the rTMS train in tenths of a Hz, while the argument `newNPulses` specifies the number of pulses in the rTMS train (1-1000). **Note, in version 1.2+ `newDuration` specifies the duration in seconds, and `newFrequency` in Hz.**
 
 When under external control, the Rapid stimulator will use the current intensity to determine the maximum frequency used when delivering a trian, regardless if the requested frequency is higher (see tables below for specific values).
 
