@@ -1,5 +1,7 @@
 The `magstim.Rapid` class is used to control Rapid<sup>2</sup> Magstim stimulators. It is a sub-class of the Magstim class, and so so inherits all its methods. See the relevant entries there for [[initialising|Magstim class#init]], [[connecting|Magstim class#connect]], getting the [[coil temperature|Magstim class#temp]], [[arming and disarming|Magstim class#arm]] the Rapid, and [[firing|Magstim class#fire]] the Rapid. Note that it overwrites the `getParameters()` and `setPower()` methods. It also specifies additional methods for enabling enhanced-power mode (allowing intensity to be increased to 110%) and accessing repetitive TMS mode.
 
+New in version 1.2.0b: Previously, MagPy only supported Rapid<sup>2</sup> Magstim stimulators with a software version of 6 or earlier. It should now support software versions 7 or 8, and offer the additional functions `getVersion()` and `getErrorCode()`. In addition, it also provides beta support for software versions 9+. These versions are able to use `getChargeDelay()` and `setChargeDelay()`, as well as `getSystemStatus()`.
+
 <a name="param"></a>
 #### Rapid Status and Parameters
 
@@ -13,19 +15,21 @@ This returns a tuple. If the Rapid reported the command was executed successfull
 
 The dict `'rapid'` contains the following keys:
 
->'enhanced_power_mode':     1 if the enhanced-power mode has been enabled, 0 otherwise
+>'enhancedPowerMode':     1 if the enhanced-power mode has been enabled, 0 otherwise
 
->'train':                   1 if rTMS train is underway, 0 if not
+>'train':                 1 if rTMS train is underway, 0 if not
 
->'wait':                    1 if currently in wait mode (enforced 500 ms wait after every train), 0 if not
+>'wait':                  1 if currently in wait mode (enforced 500 ms wait after every train), 0 if not
 
->'single_pulse_mode':       1 if a in single pulse mode, 0 if in rTMS mode
+>'singlePulseMode':       1 if a in single pulse mode, 0 if in rTMS mode
 
->'hvpsu_connected':         1 if the high-voltage PSU is connected to the main unit, 0 otherwise
+>'hvpsuConnected':        1 if the high-voltage PSU is connected to the main unit, 0 otherwise
 
->'coil_ready':              1 if coil is ready to use, 0 otherwise
+>'coilReady':             1 if coil is ready to use, 0 otherwise
 
->'modified coil algorithm': 1 if modified coil algorithm is active, 0 if not
+>'thetaPSUDetected':      1 if additional PSU is detected, 0 otherwise
+
+>'modifiedCoilAlgorithm': 1 if modified coil algorithm is active, 0 if not
 
 The dict `'rapid_param'` contains the following keys:
 
@@ -33,7 +37,7 @@ The dict `'rapid_param'` contains the following keys:
 
 >'frequency': the frequency setting for the current rTMS train in tenths of a Hz (i.e., per 10 s)
 
->'n_pulses': the number of pulses in the current rTMS train
+>'nPulses': the number of pulses in the current rTMS train
 
 >'duration': the duration of the current rTMS train in tenths of a second
 
