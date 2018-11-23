@@ -95,7 +95,76 @@ If the Rapid reported the command was executed successfully, the first entry in 
 ------
 The maximum frequency that can be specified for a Super Rapid<sup>2</sup> is determined by the current power setting as follows:
 
-**Super Rapid:**
+**Super Rapid (115V):**
+
+| Power | Frequency |
+|:-----:|:---------:|
+| 1-37% |    60 Hz  |
+|  38%  |    59 Hz  |
+|  39%  |    57 Hz  |
+|  40%  |    55 Hz  |
+|  41%  |    54 Hz  |
+|  42%  |    53 Hz  |
+|  43%  |    52 Hz  |
+|  44%  |    51 Hz  |
+|  45%  |    50 Hz  |
+|  46%  |    49 Hz  |
+|  47%  |    47 Hz  |
+|  48%  |    46 Hz  |
+|  49%  |    45 Hz  |
+|  50%  |    44 Hz  |
+|  51%  |    43 Hz  |
+|  52%  |    42 Hz  |
+|  53%  |    42 Hz  |
+|  54%  |    41 Hz  |
+|  55%  |    40 Hz  |
+|  56%  |    40 Hz  |
+|  57%  |    39 Hz  |
+|  58%  |    38 Hz  |
+|  59%  |    38 Hz  |
+|  60%  |    37 Hz  |
+|  61%  |    36 Hz  |
+|  62%  |    36 Hz  |
+|  63%  |    35 Hz  |
+|  64%  |    35 Hz  |
+|  65%  |    34 Hz  |
+|  66%  |    34 Hz  |
+|  67%  |    33 Hz  |
+|  68%  |    33 Hz  |
+|  69%  |    32 Hz  |
+|  70%  |    32 Hz  |
+|  71%  |    31 Hz  |
+|  72%  |    31 Hz  |
+|  73%  |    30 Hz  |
+|  74%  |    30 Hz  |
+|  75%  |    29 Hz  |
+|  76%  |    29 Hz  |
+|  77%  |    28 Hz  |
+|  78%  |    28 Hz  |
+|  79%  |    28 Hz  |
+|  80%  |    27 Hz  |
+|  81%  |    27 Hz  |
+|  82%  |    27 Hz  |
+|  83%  |    26 Hz  |
+|  84%  |    26 Hz  |
+|  85%  |    26 Hz  |
+|  86%  |    26 Hz  |
+|  87%  |    25 Hz  |
+|  88%  |    25 Hz  |
+|  89%  |    25 Hz  |
+|  90%  |    24 Hz  |
+|  91%  |    24 Hz  |
+|  92%  |    24 Hz  |
+|  93%  |    24 Hz  |
+|  94%  |    23 Hz  |
+|  95%  |    23 Hz  |
+|  96%  |    23 Hz  |
+|  97%  |    22 Hz  |
+|  98%  |    22 Hz  |
+|  99%  |    22 Hz  |
+| 100%  |    22 Hz  |
+
+**Super Rapid (240V):**
 
 | Power | Frequency |
 |:-----:|:---------:|
@@ -170,10 +239,6 @@ The maximum frequency that can be specified for a Super Rapid<sup>2</sup> is det
 |  98%  |    26 Hz  |
 |  99%  |    26 Hz  |
 | 100%  |    25 Hz  |
-
-For power intensities between 31-49 (inclusive), the max frequency is: `ceil(100-(2.5*(power-30)))`
-
-For power intensities between 50-100 (inclusive), the max frequency is: `ceil(50-(0.5*(power-50)))`
 
 ------
 The maximum frequency that can be specified for a Standard Rapid<sup>2</sup> is determined by the current power setting as follows:
