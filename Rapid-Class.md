@@ -93,7 +93,7 @@ To request confirmation of executing the command as well as the current Rapid st
 If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
 ------
-The maximum frequency that can be specified for a Super Rapid<sup>2</sup> is determined by the current power setting as follows:
+The maximum frequency that can be specified for a Super Rapid<sup>2</sup> is determined by the local power supply voltage and current power setting as follows:
 
 **Super Rapid (115V):**
 
@@ -241,9 +241,85 @@ The maximum frequency that can be specified for a Super Rapid<sup>2</sup> is det
 | 100%  |    25 Hz  |
 
 ------
-The maximum frequency that can be specified for a Standard Rapid<sup>2</sup> is determined by the current power setting as follows:
+The maximum frequency that can be specified for a Standard Rapid<sup>2</sup> is determined by the local power supply voltage and current power setting as follows:
 
-**Standard Rapid:**
+**Standard Rapid (115V):**
+
+| Power | Frequency | 
+|:-----:|:---------:|
+| 1-30% |    36 Hz  |
+|  31%  |    35 Hz  |
+|  32%  |    35 Hz  |
+|  33%  |    34 Hz  |
+|  34%  |    33 Hz  |
+|  35%  |    32 Hz  |
+|  36%  |    32 Hz  |
+|  37%  |    31 Hz  |
+|  38%  |    30 Hz  |
+|  39%  |    29 Hz  |
+|  40%  |    28 Hz  |
+|  41%  |    28 Hz  |
+|  42%  |    27 Hz  |
+|  43%  |    26 Hz  |
+|  44%  |    26 Hz  |
+|  45%  |    25 Hz  |
+|  46%  |    25 Hz  |
+|  47%  |    24 Hz  |
+|  48%  |    24 Hz  |
+|  49%  |    23 Hz  |
+|  50%  |    23 Hz  |
+|  51%  |    22 Hz  |
+|  52%  |    22 Hz  |
+|  53%  |    21 Hz  |
+|  54%  |    21 Hz  |
+|  55%  |    21 Hz  |
+|  56%  |    20 Hz  |
+|  57%  |    20 Hz  |
+|  58%  |    19 Hz  |
+|  59%  |    19 Hz  |
+|  60%  |    19 Hz  |
+|  61%  |    18 Hz  |
+|  62%  |    18 Hz  |
+|  63%  |    18 Hz  |
+|  64%  |    18 Hz  |
+|  65%  |    17 Hz  |
+|  66%  |    17 Hz  |
+|  67%  |    17 Hz  |
+|  68%  |    16 Hz  |
+|  69%  |    16 Hz  |
+|  70%  |    16 Hz  |
+|  71%  |    16 Hz  |
+|  72%  |    16 Hz  |
+|  73%  |    15 Hz  |
+|  74%  |    15 Hz  |
+|  75%  |    15 Hz  |
+|  76%  |    15 Hz  |
+|  77%  |    14 Hz  |
+|  78%  |    14 Hz  |
+|  79%  |    14 Hz  |
+|  80%  |    14 Hz  |
+|  81%  |    14 Hz  |
+|  82%  |    13 Hz  |
+|  83%  |    13 Hz  |
+|  84%  |    13 Hz  |
+|  85%  |    13 Hz  |
+|  86%  |    13 Hz  |
+|  87%  |    12 Hz  |
+|  88%  |    12 Hz  |
+|  89%  |    12 Hz  |
+|  90%  |    12 Hz  |
+|  91%  |    12 Hz  |
+|  92%  |    12 Hz  |
+|  93%  |    12 Hz  |
+|  94%  |    12 Hz  |
+|  95%  |    11 Hz  |
+|  96%  |    11 Hz  |
+|  97%  |    11 Hz  |
+|  98%  |    11 Hz  |
+|  99%  |    11 Hz  |
+| 100%  |    11 Hz  |
+
+**Standard Rapid (240V):**
 
 | Power | Frequency | 
 |:-----:|:---------:|
