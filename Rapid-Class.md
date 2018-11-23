@@ -11,7 +11,7 @@ To get the current instrument status and stimulation parameters of the Rapid uni
 myMagStim.getParameters()
 ```
 
-This returns a tuple. If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` (instrument status), `'rapid'` (rTMS status), and `'rapid_param'` (stimulation parameters). See [[Magstim Status and Parameters|Magstim class#param]] for details on the contents of the `instr` dict.
+This returns a tuple. If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` (instrument status), `'rapid'` (rTMS status), and `'rapidParam'` (stimulation parameters). See [[Magstim Status and Parameters|Magstim class#param]] for details on the contents of the `instr` dict.
 
 The dict `'rapid'` contains the following keys:
 
@@ -31,7 +31,7 @@ The dict `'rapid'` contains the following keys:
 
 >'modifiedCoilAlgorithm': 1 if modified coil algorithm is active, 0 if not
 
-The dict `'rapid_param'` contains the following keys:
+The dict `'rapidParam'` contains the following keys:
 
 >'power': the current power setting of the Rapid
 
@@ -90,6 +90,21 @@ New in 1.2+. A helper function to determine whether the Rapid<sup>2</sup> is in 
 
 New in 1.2+. Only available for software versions 9+. Call `setChargeDelay(newDelay, receipt=False)` to set the recharge delay (in milliseconds) for the system after firing. Maximum charge delay is 2000ms for software version 9, and 10,000ms for versions 10+. Call `getChargeDelay()` to get the current charge delay of the system.
 
+<a name="systemsettings"></a>
+#### Get System Settings
+
+New in 1.2+. Only available for software versions 9+. Call `getSystemSettings()` to access additional system information. If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` (instrument status), and `'systemRapid'` (system parameters). See [[Magstim Status and Parameters|Magstim class#param]] for details on the contents of the `instr` dict.
+
+The dict `'systemRapid'` contains the following keys:
+
+>'plus1ModuleDetected':      1 if an additional 'Plus 1' HVPSU is detected, 0 otherwise
+
+>'specialTriggerModeActive': Unsure what this refers to!
+
+>'chargeDelaySet':           1 if a charge delay has been set, 0 if not
+
+If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
+
 <a name="rtms"></a>
 #### Accessing Repetitive TMS
 
@@ -103,6 +118,8 @@ myMagstim.setNPulses(newNPulses, receipt=False)
 ```
 
 In versions prior to 1.2, the argument `newDuration` specifies the duration of the rTMS train in tenths of a second, the argument `newFrequency` specifies the frequency of the rTMS train in tenths of a Hz, while the argument `newNPulses` specifies the number of pulses in the rTMS train (1-1000). **Note, in version 1.2+ `newDuration` specifies the duration in seconds, and `newFrequency` in Hz.**
+
+New in 1.2+. After enabling rTMS Mode or changing any system setting, you must call `validateSequence()` prior to triggering a train using the current rTMS parameters. This will ensure that the current parameters would not violate the maximum 'on time' for the Rapid<sup>2</sup>.
 
 When under external control, the Rapid stimulator will use the current intensity to determine the maximum frequency used when delivering a trian, regardless if the requested frequency is higher (see tables below for specific values).
 
