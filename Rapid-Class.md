@@ -93,6 +93,124 @@ To request confirmation of executing the command as well as the current Rapid st
 If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
 ------
+The maximum frequency that can be specified for a Super Rapid<sup>2</sup> Plus 1 is determined by the local power supply voltage and current power setting as follows:
+
+**Super Rapid (115V):**
+
+| Power | Frequency |
+|:-----:|:---------:|
+| 1-49% |    60 Hz  |
+|  50%  |    58 Hz  |
+|  51%  |    56 Hz  |
+|  52%  |    56 Hz  |
+|  53%  |    54 Hz  |
+|  54%  |    53 Hz  |
+|  55%  |    52 Hz  |
+|  56%  |    51 Hz  |
+|  57%  |    50 Hz  |
+|  58%  |    49 Hz  |
+|  59%  |    48 Hz  |
+|  60%  |    47 Hz  |
+|  61%  |    46 Hz  |
+|  62%  |    46 Hz  |
+|  63%  |    45 Hz  |
+|  64%  |    44 Hz  |
+|  65%  |    43 Hz  |
+|  66%  |    43 Hz  |
+|  67%  |    42 Hz  |
+|  68%  |    41 Hz  |
+|  69%  |    40 Hz  |
+|  70%  |    40 Hz  |
+|  71%  |    39 Hz  |
+|  72%  |    39 Hz  |
+|  73%  |    38 Hz  |
+|  74%  |    37 Hz  |
+|  75%  |    37 Hz  |
+|  76%  |    36 Hz  |
+|  77%  |    36 Hz  |
+|  78%  |    35 Hz  |
+|  79%  |    35 Hz  |
+|  80%  |    34 Hz  |
+|  81%  |    34 Hz  |
+|  82%  |    33 Hz  |
+|  83%  |    33 Hz  |
+|  84%  |    33 Hz  |
+|  85%  |    32 Hz  |
+|  86%  |    32 Hz  |
+|  87%  |    31 Hz  |
+|  88%  |    31 Hz  |
+|  89%  |    30 Hz  |
+|  90%  |    30 Hz  |
+|  91%  |    30 Hz  |
+|  92%  |    29 Hz  |
+|  93%  |    29 Hz  |
+|  94%  |    28 Hz  |
+|  95%  |    28 Hz  |
+|  96%  |    28 Hz  |
+|  97%  |    27 Hz  |
+|  98%  |    27 Hz  |
+|  99%  |    27 Hz  |
+| 100%  |    25 Hz  |
+
+**Super Rapid (240V):**
+
+| Power | Frequency |
+|:-----:|:---------:|
+| 1-48% |   100 Hz  |
+|  49%  |    98 Hz  |
+|  50%  |    97 Hz  |
+|  51%  |    95 Hz  |
+|  52%  |    93 Hz  |
+|  53%  |    91 Hz  |
+|  54%  |    88 Hz  |
+|  55%  |    88 Hz  |
+|  56%  |    87 Hz  |
+|  57%  |    85 Hz  |
+|  58%  |    84 Hz  |
+|  59%  |    82 Hz  |
+|  60%  |    80 Hz  |
+|  61%  |    79 Hz  |
+|  62%  |    77 Hz  |
+|  63%  |    74 Hz  |
+|  64%  |    74 Hz  |
+|  65%  |    74 Hz  |
+|  66%  |    74 Hz  |
+|  67%  |    71 Hz  |
+|  68%  |    70 Hz  |
+|  69%  |    69 Hz  |
+|  70%  |    68 Hz  |
+|  71%  |    68 Hz  |
+|  72%  |    66 Hz  |
+|  73%  |    65 Hz  |
+|  74%  |    62 Hz  |
+|  75%  |    62 Hz  |
+|  76%  |    62 Hz  |
+|  77%  |    60 Hz  |
+|  78%  |    59 Hz  |
+|  79%  |    58 Hz  |
+|  80%  |    57 Hz  |
+|  81%  |    57 Hz  |
+|  82%  |    56 Hz  |
+|  83%  |    55 Hz  |
+|  84%  |    55 Hz  |
+|  85%  |    53 Hz  |
+|  86%  |    52 Hz  |
+|  87%  |    51 Hz  |
+|  88%  |    50 Hz  |
+|  89%  |    50 Hz  |
+|  90%  |    49 Hz  |
+|  91%  |    48 Hz  |
+|  92%  |    47 Hz  |
+|  93%  |    46 Hz  |
+|  94%  |    46 Hz  |
+|  95%  |    45 Hz  |
+|  96%  |    44 Hz  |
+|  97%  |    43 Hz  |
+|  98%  |    42 Hz  |
+|  99%  |    42 Hz  |
+| 100%  |    41 Hz  |
+
+------
 The maximum frequency that can be specified for a Super Rapid<sup>2</sup> is determined by the local power supply voltage and current power setting as follows:
 
 **Super Rapid (115V):**
