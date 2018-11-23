@@ -58,15 +58,15 @@ This returns a tuple. If the Magstim reported the command was executed successfu
 
 >'ready':         1 if the stimulator is ready, 0 otherwise
 
->'coil_present':  1 if a coil is detected, 0 otherwise
+>'coilPresent':  1 if a coil is detected, 0 otherwise
 
->'replace_coil':  1 if the coil needs to be replace (e.g., if it has over-heated), 0 otherwise
+>'replaceCoil':  1 if the coil needs to be replace (e.g., if it has over-heated), 0 otherwise
 
->'error_present': 1 if an error has been detected, 0 otherwise
+>'errorPresent': 1 if an error has been detected, 0 otherwise
 
->'error_type':    1 if error is fatal, 0 if error is non-fatal (only relevant if error_present is 1)
+>'errorType':    1 if error is fatal, 0 if error is non-fatal (only relevant if error_present is 1)
 
->'remote_status': 1 if remote control has been established, 0 otherwise
+>'remoteStatus': 1 if remote control has been established, 0 otherwise
 
 The dict `'magstim_param'` contains the following key:
 
@@ -85,9 +85,9 @@ myMagstim.getTemperature()
 
 This returns a tuple. If the Magstim reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the key `'magstim_temp'` containing the following key:
 
->'coil1_temp': the current temperature of 1st coil winding
+>'coil1Temp': the current temperature of 1st coil winding
 
->'coil2_temp': the current temperature of 2nd coil winding
+>'coil2Temp': the current temperature of 2nd coil winding
 
 Note that coil1 and coil2 refer to the two windings in a figure-8 double coil. I'm unsure what the exact return values you would get from a single coil would be.
 
