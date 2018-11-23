@@ -23,6 +23,11 @@
 * **[[Rapid class|Rapid class]]**
   * **[[RapidStatus and Parameters|Rapid class#param]]**
   * **[[Set Power|Rapid class#power]]**
+  * **[[Get Version|Rapid class#version]]**
+  * **[[Get Error Code|Rapid class#error]]**
+  * **[[Checking Enhanced Status|Rapid class#isenhanced]]**
+  * **[[Setting/Getting Charge Delay|Rapid class#chargedelay]]**
+  * **[[Get System Settings|Rapid class#systemsettings]]**
   * **[[Accessing Repetitive TMS|Rapid class#rtms]]**
 * **[[Virtual stimulators|Virtual stimulators]]**
 * **[[The QuickFire Serial Cable|The QuickFire Serial Cable]]**
