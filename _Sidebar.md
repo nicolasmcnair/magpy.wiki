@@ -26,6 +26,7 @@
 * **[[Rapid class|Rapid class]]**
   * **[[RapidStatus and Parameters|Rapid class#param]]**
   * **[[Set Power|Rapid class#power]]**
+  * **[[Ignore Coil Safety Switch|Rapid class#ignore]]**
   * **[[Get Version|Rapid class#version]]**
   * **[[Get Error Code|Rapid class#error]]**
   * **[[Checking Enhanced Status|Rapid class#isenhanced]]**
