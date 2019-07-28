@@ -30,7 +30,7 @@
   * **[[Get System Settings|Rapid class#systemsettings]]**
   * **[[Accessing Repetitive TMS|Rapid class#rtms]]**
 * **[[Virtual stimulators|Virtual stimulators]]**
-* **[[The QuickFire Serial Cable|The QuickFire Serial Cable]]**
+* **[[The Serial Cable|The Serial Cable]]**
 
 **Timing Validation**
 * **[[Effect of MagPy on Timing of Stimulus Delivery|Effect of MagPy on Timing of Stimulus Delivery]]**
