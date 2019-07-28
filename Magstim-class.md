@@ -119,7 +119,7 @@ myMagstim.arm(receipt=False, delay=False)
 
 To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters()](#param) above), set the `receipt` argument to `True`. When `False` (default) the return value is `None`. 
 
-Note that you must allow around 1 s for the stimulator to arm. To enforce a 1.5s delay, set the argument `delay` to `True` (default is `False`).
+Note that you must allow around 1 s for the stimulator to arm. To enforce a 1s delay, set the argument `delay` to `True` (default is `False`).
 
 To disarm the stimulator, call:
 
@@ -140,7 +140,7 @@ myMagstim.fire(receipt=False)
 
 The stimulator must be currently armed in order for a pulse to occur. To request confirmation of executing the command as well as the current Magstim status (see instrument status under [Magstim Status and Parameters](#param) above), set the `receipt` argument to `True`. When `False` (default) the return value is `None`. 
 
-The delay between sending the fire command and actually eliciting the TMS pulse will vary between systems. Based on testing, on a Rapid<sup>2</sup> system the delay will usually be between 4.5 and 5.5 ms while on a 200<sup>2</sup> or BiStim<sup>2</sup> system it will usually be between 6.5 and 8.5 ms.
+The delay between sending the fire command and actually eliciting the TMS pulse will vary between systems. Based on testing, on a Rapid<sup>2</sup> system the delay will usually be between 4.5 and 6 ms while on a 200<sup>2</sup> or BiStim<sup>2</sup> system it will usually be between 7 and 8.5 ms.
 
 The second method requires the computer to be connected to the Magstim using the [[QuickFire serial cable|The Serial Cable]]. This allows fast triggering of TMS pulses by switching the state of the RTS control pin. Before starting the actual experiment, it is a good idea to initialise QuickFire. To do this call:
 
@@ -154,7 +154,7 @@ Then to trigger the pulse, call:
 myMagstim.quickFire()
 ```
 
-The delay between calling `quickFire()` and eliciting the TMS pulse should be around 100 microseconds. Note that you must reset the RTS pin by calling `resetQuickFire()` before another pulse can be generated the same way. However, you will need to leave a small delay (at least 10 microseconds) between calling quickFire and then call resetQuickFire - otherwise the TTL signal may not register. 
+The delay between calling `quickFire()` and eliciting the TMS pulse should be around 500 microseconds. Note that you must reset the RTS pin by calling `resetQuickFire()` before another pulse can be generated the same way. However, you will need to leave a small delay (at least 10 microseconds) between calling quickFire and then call resetQuickFire - otherwise the TTL signal may not register. 
 
 <a name="accuracy"></a>
 ##### A Note on Ensuring Accurate Timing of TMS Pulses
