@@ -1,6 +1,6 @@
 The `magstim.Rapid` class is used to control Rapid<sup>2</sup> Magstim stimulators. It is a sub-class of the Magstim class, and so so inherits all its methods. See the relevant entries there for [[initialising|Magstim class#init]], [[connecting|Magstim class#connect]], getting the [[coil temperature|Magstim class#temp]], [[arming and disarming|Magstim class#arm]] the Rapid, and [[firing|Magstim class#fire]] the Rapid. Note that it overwrites the `getParameters()` and `setPower()` methods. It also specifies additional methods for enabling enhanced-power mode (allowing intensity to be increased to 110%) and accessing repetitive TMS mode.
 
-New in version 1.2.0b: Previously, MagPy only supported Rapid<sup>2</sup> Magstim stimulators with a software version of 6 or earlier. It should now support software versions 7 or 8, and offer the additional functions `getVersion()` and `getErrorCode()`. In addition, it also provides beta support for software versions 9+. These versions are able to use `getChargeDelay()` and `setChargeDelay()`, as well as `getSystemStatus()`.
+New in version 1.2: Previously, MagPy only supported Rapid<sup>2</sup> Magstim stimulators with a software version of 8 or earlier. It should now support for software versions 9+ as well. These later versions are able to use `getChargeDelay()` and `setChargeDelay()`, as well as `getSystemStatus()`.
 
 <a name="param"></a>
 #### Rapid Status and Parameters
