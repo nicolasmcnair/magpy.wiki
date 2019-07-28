@@ -142,7 +142,7 @@ The stimulator must be currently armed in order for a pulse to occur. To request
 
 The delay between sending the fire command and actually eliciting the TMS pulse will vary between systems. Based on testing, on a Rapid<sup>2</sup> system the delay will usually be between 4.5 and 5.5 ms while on a 200<sup>2</sup> or BiStim<sup>2</sup> system it will usually be between 6.5 and 8.5 ms.
 
-The second method requires the computer to be connected to the Magstim using the [[QuickFire serial cable|The QuickFire Serial Cable]]. This allows fast triggering of TMS pulses by switching the state of the RTS control pin. Before starting the actual experiment, it is a good idea to initialise QuickFire. To do this call:
+The second method requires the computer to be connected to the Magstim using the [[QuickFire serial cable|The Serial Cable]]. This allows fast triggering of TMS pulses by switching the state of the RTS control pin. Before starting the actual experiment, it is a good idea to initialise QuickFire. To do this call:
 
 ```
 myMagstim.resetQuickFire()
