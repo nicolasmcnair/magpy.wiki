@@ -39,4 +39,5 @@
 **Timing Validation**
 * **Effect of MagPy on Timing of Stimulus Delivery**
   * **[[Version 1.1|Effect of MagPy on Timing of Stimulus Delivery (v1.1)]]**
+  * **[[Version 1.2|Effect of MagPy on Timing of Stimulus Delivery (v1.2)]]**
 * **[[Latency of QuickFire TMS Pulses|Latency of QuickFire TMS Pulses]]**
