@@ -130,7 +130,7 @@ myMagstim.disarm(receipt=False)
 The `receipt` argument is handled identically as when arming the stimulator (above).
 
 <a name="isundercontrol"></a>
-#### Checking Remote Status
+#### Checking Remote Control Status
 
 New in 1.2+. A helper function to determine whether the Magstim unit is currently under Remote Control. Call `isUnderControl()` to receive a boolean of this state.
 
