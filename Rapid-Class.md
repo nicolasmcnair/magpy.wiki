@@ -70,6 +70,11 @@ Note that you must allow the Magstim 100 ms per unit drop in power, or 10 ms per
 
 Note also that in Single-Pulse mode the current power level dictates the maximum firing rate for the stimulator: 1/s at 0-100% MSO; and 1/2s at 101-110% MSO. In Repetitive mode, there is a mandatory 1 s wait between trains.
 
+<a name="ignore"></a>
+#### Ignore Coil Safety Switch
+
+Call `ignoreCoilSafetySwitch()` to circumvent the coil safety switch. Note that this can only be called **__after__** the Rapid<sup>2</sup> has been armed.
+
 <a name="version"></a>
 #### Get Version
 
@@ -119,7 +124,9 @@ myMagstim.setNPulses(newNPulses, receipt=False)
 
 In versions prior to 1.2, the argument `newDuration` specifies the duration of the rTMS train in tenths of a second, the argument `newFrequency` specifies the frequency of the rTMS train in tenths of a Hz, while the argument `newNPulses` specifies the number of pulses in the rTMS train (1-1000). **Note, in version 1.2+ `newDuration` specifies the duration in seconds, and `newFrequency` in Hz.**
 
+---
 New in 1.2+. After enabling rTMS Mode or changing any system setting, you must call `validateSequence()` prior to triggering a train using the current rTMS parameters. This will ensure that the current parameters would not violate the maximum 'on time' for the Rapid<sup>2</sup>.
+---
 
 When under external control, the Rapid stimulator will use the current intensity to determine the maximum frequency used when delivering a trian, regardless if the requested frequency is higher (see tables below for specific values).
 
