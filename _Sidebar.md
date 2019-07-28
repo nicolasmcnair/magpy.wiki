@@ -14,6 +14,9 @@
   * **[[Coil Temperature|Magstim class#temp]]**
   * **[[Set Power|Magstim class#power]]**
   * **[[Arming and Disarming|Magstim class#arm]]**
+  * **[[Checking Remote Control Status|Magstim class#isundercontrol]]**
+  * **[[Checking Armed Status|Magstim class#isarmed]]**
+  * **[[Checking Ready To Fire Status|Magstim class#isreadytofire]]**
   * **[[Firing the Stimulator|Magstim class#fire]]**
     * **[[A Note on Ensuring Accurate Timing of TMS Pulses|Magstim class#accuracy]]**
 * **[[BiStim class|BiStim class]]**
