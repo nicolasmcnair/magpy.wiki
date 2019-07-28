@@ -129,6 +129,21 @@ myMagstim.disarm(receipt=False)
 
 The `receipt` argument is handled identically as when arming the stimulator (above).
 
+<a name="isundercontrol"></a>
+#### Checking Remote Status
+
+New in 1.2+. A helper function to determine whether the Magstim unit is currently under Remote Control. Call `isUnderControl()` to receive a boolean of this state.
+
+<a name="isarmed"></a>
+#### Checking Armed Status
+
+New in 1.2+. A helper function to determine whether the Magstim unit is currently Armed. Call `isArmed()` to receive a boolean of this state.
+
+<a name="isreadytofire"></a>
+#### Checking Ready To Fire Status
+
+New in 1.2+. A helper function to determine whether the Magstim unit is currently Ready to fire. Call `isReadyToFire()` to receive a boolean of this state.
+
 <a name="fire"></a>
 #### Firing the Stimulator
 
