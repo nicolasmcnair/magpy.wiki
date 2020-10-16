@@ -5,10 +5,10 @@ New in version 1.2: Previously, MagPy only supported Rapid<sup>2</sup> Magstim s
 <a name="init"></a>
 #### Initialising
 
-Rapid units should be initialised with the type of unit specified (). In addition, Rapid units with system software of version 9 or higher need to be initialised using their special unlock code. This code is unique to each stimulator, and must be obtained from the manufacturer (Magstim):
+Rapid units should be initialised with the type of unit specified. This is done using the superRapid argument (0 = Rapid<sup>2</sup>, 1 = Super Rapid<sup>2</sup>, 2 = Super Rapid<sup>2</sup> Plus<sup>1</sup>). In addition, Rapid units with system software of version 9 or higher need to be initialised using their special unlock code. This code is unique to each stimulator, and must be obtained from the manufacturer (Magstim). This code should be supplied without the initial Q character or the final CRC value (note the number of placeholder x's in the example below):
 
 ```
-myMagstim = magstim.Magstim('COM1')
+myMagstim = magstim.Rapid(address='COM1', superRapid=1, unlockCode='xxxx-xxxxxxxx-xx')
 ```
 
 <a name="param"></a>
