@@ -2,6 +2,9 @@ The `magstim.Rapid` class is used to control Rapid<sup>2</sup> Magstim stimulato
 
 New in version 1.2: Previously, MagPy only supported Rapid<sup>2</sup> Magstim stimulators with a software version of 8 or earlier. It should now support for software versions 9+ as well. These later versions are able to use `getChargeDelay()` and `setChargeDelay()`, as well as `getSystemStatus()`.
 
+<a name="initialising"></a>
+#### Initialising
+
 <a name="param"></a>
 #### Rapid Status and Parameters
 
