@@ -5,6 +5,12 @@ New in version 1.2: Previously, MagPy only supported Rapid<sup>2</sup> Magstim s
 <a name="init"></a>
 #### Initialising
 
+Rapid units should be initialised with the type of unit specified (). In addition, Rapid units with system software of version 9 or higher need to be initialised using their special unlock code. This code is unique to each stimulator, and must be obtained from the manufacturer (Magstim):
+
+```
+myMagstim = magstim.Magstim('COM1')
+```
+
 <a name="param"></a>
 #### Rapid Status and Parameters
 
