@@ -5,7 +5,7 @@ New in version 1.2: Previously, MagPy only supported Rapid<sup>2</sup> Magstim s
 <a name="init"></a>
 #### Initialising
 
-Rapid units should be initialised with the type of unit specified. This is done using the superRapid argument (0 = Rapid<sup>2</sup>, 1 = Super Rapid<sup>2</sup>, 2 = Super Rapid<sup>2</sup> Plus<sup>1</sup>). In addition, Rapid units with system software of version 9 or higher need to be initialised using their special unlock code. This code is unique to each stimulator, and must be obtained from the manufacturer (Magstim). This code should be supplied without the initial Q character or the final CRC value (note the number of placeholder x's in the example below):
+Rapid objects should be initialised with the type of unit specified. This is done using the superRapid argument (0 = Rapid<sup>2</sup>, 1 = Super Rapid<sup>2</sup>, 2 = Super Rapid<sup>2</sup> Plus<sup>1</sup>). In addition, Rapid units with system software of version 9 or higher need to be initialised using their special unlock code - otherwise only a very limited number of commands will be allowed to be sent to the Rapid unit. This code is unique to each stimulator, and must be obtained from the manufacturer (Magstim). This code should be supplied without the initial Q character or the final CRC value (note the number of placeholder x's in the example below). You can determine which software version you have via the GUI interface on the Rapid unit, or through initialising a Rapid object (which can be done without supplying the unlock code) and the calling the [[getVersion()|Rapid class#version]] method:
 
 ```
 myMagstim = magstim.Rapid(address='COM1', superRapid=1, unlockCode='xxxx-xxxxxxxx-xx')
@@ -146,7 +146,7 @@ To request confirmation of executing the command as well as the current Rapid st
 If the Rapid reported the command was executed successfully, the first entry in the tuple is an integer with a value of 0 while the second is a dict with the keys `'instr'` and `'rapid'` (see [Rapid Status and Parameters](#param) above for details). If there was an error in executing the command, the first item will be an integer with a value of 1 or greater and the second item will be a string providing an error message.
 
 ------
-The maximum frequency that can be specified for a Super Rapid<sup>2</sup> Plus 1 is determined by the local power supply voltage and current power setting as follows:
+The maximum frequency that can be specified for a Super Rapid<sup>2</sup> Plus<sup>1</sup> is determined by the local power supply voltage and current power setting as follows:
 
 **Super Rapid (115V):**
 
