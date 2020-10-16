@@ -24,6 +24,7 @@
   * **[[Set Power|BiStim class#power]]**
   * **[[Changing the Inter-Pulse Interval|BiStim class#interval]]**
 * **[[Rapid class|Rapid class]]**
+  * **[[Initialising|Rapid class#init]]**
   * **[[RapidStatus and Parameters|Rapid class#param]]**
   * **[[Set Power|Rapid class#power]]**
   * **[[Ignore Coil Safety Switch|Rapid class#ignore]]**
