@@ -1,4 +1,4 @@
-These tests were run on a Dell OptiPlex 7080, with an Intel i7-10700 2.9Ghz 8-Core CPU, 16Gb RAM, NVIDIA Quadro P1000 (4Gb), and Micron 2300 NVMe 256GB SSD. Parallel port triggers were sent via an installed Sunix PCIe card. No attempt was made to disable background processes (e.g., the computer was connected to the network/internet, Norton anti-virus software was running, etc...).
+These tests were run on a Dell OptiPlex 7080, running Windows 10 (v21H2), with an Intel i7-10700 2.9Ghz 8-Core CPU, 16Gb RAM, NVIDIA Quadro P1000 (4Gb), and Micron 2300 NVMe 256GB SSD. Parallel port triggers were sent via an installed Sunix PCIe card. No attempt was made to disable background processes (e.g., the computer was connected to the network/internet, Norton anti-virus software was running, etc...).
 
 The first set of tests describes the effect of MagPy on the ability to deliver stimuli with a high level of timing precision.
 
